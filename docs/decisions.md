@@ -2,6 +2,17 @@
 
 This file records non-trivial decisions made while working on this project with Claude, so future sessions (human or AI) know *why* something was built a certain way, not just *what* was built. Newest entries at the top.
 
+## 2026-12-27 - Tests and pull request checks (CHG-0029, CHG-0030)
+
+**What:** Added tests for the contact API, chat API, rate limiter and contact dialog, and a GitHub Actions workflow that runs them with the build and the axe check. Specs: [CHG-0029](specs/changes/0029-automated-tests-for-key-flows.md), [CHG-0030](specs/changes/0030-ci-checks-on-pull-requests.md).
+
+**Choices:**
+- API tests live in `src/testing/api/`, not `api/`, because Vercel publishes every file in `api/` as a function.
+- Tests replace `fetch`, not our own code, so the real request to Gemini, Resend and Upstash is checked.
+- Test files run isolated, because the rate limiter keeps state for as long as it is loaded.
+- `test:api-load` exists because the local build bundles the API and hid the CHG-0037 crash. It fails on both causes of that crash.
+- Node is pinned to 24.x, the version Vercel runs.
+
 ## 2026-12-27 - Contact form sends through Resend (CHG-0038)
 
 **What:** Replaced `nodemailer` over Gmail with Resend's HTTP API. The Gmail settings had never been added to Vercel, so the form could not send even once it loaded. Spec: [CHG-0038](specs/changes/0038-contact-email-via-resend.md).

@@ -11,11 +11,15 @@
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
     "test:a11y": "node scripts/a11y-check.mjs",
+    "test:api-load": "node scripts/check-api-load.mjs",
     "serve:ssr:website-portfolio-test": "node dist/website-portfolio-test/server/server.mjs"
   },
   "private": true,
   "type": "module",
   "packageManager": "npm@11.13.0",
+  "engines": {
+    "node": "24.x"
+  },
   "dependencies": {
     "@angular/common": "^22.0.0",
     "@angular/compiler": "^22.0.0",

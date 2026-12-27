@@ -76,7 +76,9 @@ Runs unit tests with Vitest.
 
 Accessibility: after `npm run build`, run `npm run test:a11y` to check the build with axe-core in headless Chrome (1280px and 390px, light and dark, chat and modals open, form errors shown). Set `CHROME_PATH` if Chrome is not in a standard location.
 
-There is no end-to-end test setup configured.
+`npm run test:api-load` checks that the Node.js functions in `api/` load the way Vercel loads them. Run it after changing imports there.
+
+GitHub Actions runs all of these on every pull request (`.github/workflows/ci.yml`). There is no end-to-end test setup configured.
 
 ## Deployment
 

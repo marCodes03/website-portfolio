@@ -84,7 +84,9 @@ Behavioural specifications for the portfolio site. A spec says **what the site m
 | [0025](changes/0025-public-assets-and-seo-files.md) | Public assets, icons, robots.txt, sitemap.xml, meta tags (catch-up) | implemented |
 | [0026](changes/0026-fintrack-project-and-source-link.md) | FinTrack project and a separate "View Source" link in the project modal | implemented |
 | [0028](changes/0028-dependency-security-update.md) | Update packages with known security issues | implemented |
+| [0029](changes/0029-automated-tests-for-key-flows.md) | Automated tests for the contact, chat and rate-limit flows | implemented |
+| [0030](changes/0030-ci-checks-on-pull-requests.md) | Automatic checks on every pull request | implemented |
 | [0037](changes/0037-contact-api-crash-on-vercel.md) | Fix the contact form API crash on Vercel | implemented |
 | [0038](changes/0038-contact-email-via-resend.md) | Send contact form messages through Resend instead of Gmail | implemented |
 
-The next number is **0039**: 0027 and 0029 to 0036 are taken by drafts that are not committed yet. New drafts need your approval before any code is written.
+The next number is **0039**: 0027 and 0031 to 0036 are taken by specs that are not committed yet. New drafts need your approval before any code is written.
