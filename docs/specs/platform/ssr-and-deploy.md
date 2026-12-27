@@ -42,3 +42,4 @@ Not applicable.
 - 2026-11-18: baseline written from code.
 - 2026-12-27: amended by [CHG-0028](../changes/0028-dependency-security-update.md) (package security updates; no behaviour change).
 - 2026-12-27: amended by [CHG-0037](../changes/0037-contact-api-crash-on-vercel.md) (the contact function loads on Vercel; exported as `{ fetch }`).
+- 2026-12-27: amended by [CHG-0038](../changes/0038-contact-email-via-resend.md) (email goes through Resend; `RESEND_API_KEY` replaces `EMAIL_USER` and `EMAIL_APP_PASSWORD`).

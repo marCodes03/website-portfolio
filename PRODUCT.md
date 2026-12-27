@@ -16,7 +16,7 @@ Personal portfolio of Marco O. Amira, a Software Engineer (Eclectus Technologies
 A working full-stack engineer who ships production .NET/Angular platforms and ThingsBoard IoT systems, and who also teaches, and who works in an expert-level AI-assisted workflow, shown on the site through its own Gemini chatbot and workflow section. Confirmed by the owner as full-stack + IoT + teaching, and AI-assisted engineering.
 
 ## Operating Context
-- Angular 22 app with SSR (Express), Tailwind CSS 4, deployed with Vercel-style serverless endpoints (`api/chat.ts`, contact email via nodemailer, Upstash rate limiting).
+- Angular 22 app with SSR (Express), Tailwind CSS 4, deployed with Vercel-style serverless endpoints (`api/chat.ts`, contact email via Resend, Upstash rate limiting).
 - Content lives in `docs/portfolio-content.md` (single source of truth), mirrored into `src/app/components/`; the chatbot reads it via `npm run generate:chat-context`.
 - Behaviour specs in `docs/specs/`; decisions in `docs/decisions.md`.
 
