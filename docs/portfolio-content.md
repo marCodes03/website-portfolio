@@ -8,7 +8,7 @@ Consolidated copy of everything listed on the portfolio site.
 
 Software Engineer at Eclectus Technologies, building full-stack .NET backend architectures and Angular frontends for production, enterprise-grade platforms. Graduated Cum Laude in BS Computer Science from Taguig City University, and teaches as a Part-time Professor at AMA Computer College. Work spans scalable API engineering, cross-platform mobile development, relational database administration, and shipping systems that hold up under real production load.
 
-**Quick facts:** 9+ years coding experience · 20+ projects (web, desktop & mobile apps; the 6 below are featured) · Backend & frontend focus · Part-time Professor · Taguig City, PH · Cum Laude graduate
+**Quick facts:** 9+ years coding experience · 20+ projects (web, desktop & mobile apps; the 7 below are featured) · Backend & frontend focus · Part-time Professor · Taguig City, PH · Cum Laude graduate
 
 ---
 
@@ -25,7 +25,7 @@ Taguig City, PH · May 2025 – Present
 ### Junior Software Engineer — Eclectus Technologies Inc.
 Taguig City, PH · Jul 2023 – May 2025
 - Built backend services for Capataz, a cross-platform workforce management system used daily by 10,000+ employees (timekeeping, scheduling, billing, reporting).
-- Optimized SQL queries, cutting key report load times by 50%, and maintained 80% unit test coverage across delivered modules.
+- Optimized SQL queries, cutting key report load times and work schedule and timekeeping transaction times by 50%, and maintained 80% unit test coverage across delivered modules.
 - Managed version control and release workflows in Azure DevOps as part of an Agile team.
 
 ### Part-time Professor — AMA Computer College
@@ -43,10 +43,12 @@ Taguig City University · 2023
 - Developed an Android app in Java using text, object, and currency recognition (computer vision).
 - Integrated Firebase; won 3rd place, Best System, at the CICT Systems Fair.
 
-### Assistant Programmer — VestiCare Application (Hackathon)
-11th IT Skills Olympics · 2022
-- Programmed an Android app for an insurance company to track, manage, and incentivize mental health insurance plans.
-- Won Runner-up (2nd Place), Android Development, Microfinance Category.
+### Main Developer, formerly Assistant Programmer — VestiCare Application (Competitions)
+Philam-Lifehackers and 11th IT Skills Olympics · 2020 – 2022
+
+VestiCare is an Android app for an insurance company to track, manage, and incentivize mental health insurance plans. It has two versions, each with its own role and result:
+- **Version 2 (2022), Main Developer:** built the version entered in the 11th IT Skills Olympics. Won 1st Runner-up (2nd Place), Android Development, Microfinance Category.
+- **Version 1 (2020), Assistant Programmer:** helped program the first version, named Step Up. Won 3rd place, Technology Category, Philam-Lifehackers 2020.
 
 ---
 
@@ -104,12 +106,13 @@ Android app in Java using text, object, and currency recognition, integrated wit
 - Presented at CICT Systems Fair 2023: 3rd Place, Best System Presentation.
 
 ### VestiCare App — Mobile / Fintech / Healthcare
-Android app for an insurance company to track, manage, and incentivize mental health insurance plans. Presented at the 11th IT Skills Olympics.
+Android app for an insurance company to track, manage, and incentivize mental health insurance plans. Version 1 competed in Philam-Lifehackers 2020 and version 2 in the 11th IT Skills Olympics (2022).
 - **Skills:** Java, Android SDK, Firebase, UI/UX Design, RESTful API
 - Designed mental wellness tracking UI with an accessibility-first color scheme.
 - Programmed health step metrics that award token points for insurance reductions.
 - Built registration flows and automated policy payout claims modules.
-- Runner-up (2nd Place), Android Development (Microfinance), 11th IT Skills Olympics.
+- Version 2 (2022, as Main Developer): 1st Runner-up (2nd Place), Android Development (Microfinance), 11th IT Skills Olympics.
+- Version 1 (2020, as Assistant Programmer): 3rd place, Technology Category, Philam-Lifehackers 2020.
 
 ### Student Cafeteria Management System — Web / Database
 Cashless, credit-based cafeteria system connecting students and store owners through a cashless transaction terminal.
@@ -192,7 +195,7 @@ Skills are shown in four groups, each skill once: **Core** (exactly the eight ab
 | Agile & Scrum | 100% | Expert |
 | Git & Azure DevOps | 100% | Expert |
 | Version Control | 100% | Expert |
-| Web Design & Layouts | 100% | Expert |
+| Web Design & Layouts | 80% | Advanced |
 
 ---
 
@@ -223,10 +226,11 @@ Timeline is split into three tracks: **main** (career/education), **org** (leade
 | 2019 | main | **Admitted to Taguig City University** — BS Computer Science. |
 | 2019–2021 | org | **CICT Events Committee** — CSS Events Committee; organized Technolympics 2019 and Systems Fair 2019. |
 | 2019–2021 | award | **Web Design Champion** — Champion, Web Design, Technolympics 2019. |
+| 2020 | award | **Philam-Lifehackers 3rd Place** — 3rd place, Technology Category, with VestiCare version 1. |
 | 2021–2022 | org | **Information Technology Society President** — elected ITS President; represented the society externally and managed events and seminars. |
+| 2022 | award | **IT Skills Olympics 1st Runner-up** — 1st Runner-up (2nd Place), Android Development, 11th IT Skills Olympics, with VestiCare version 2. |
 | 2022–2023 | org | **ICT-SF Student Director & USSC Board** — managed multiple college organizations, planned college-wide activities, served on the University Supreme Student Council Board of Directors. |
-| 2023 | award | **IT Olympics Runner-up & Systems Fair** — Runner-up (2nd Place), Android Development, 11th IT Skills Olympics; CICT Systems Fair with Student Cafeteria Management System. |
-| 2023 | award | **Best Research & Eyeko Thesis Accolades** — 3rd Place Best System (Eyeko) at TCU CICT Systems Fair; Best Research Paper and International Presentation at the 1st IRCMSW 2023. |
+| 2023 | award | **Best Research & Eyeko Thesis Accolades** — 3rd Place Best System (Eyeko) at TCU CICT Systems Fair, where the Student Cafeteria Management System was also shown; Best Research Paper (for Eyeko) and International Presentation at the 1st IRCMSW 2023. |
 | 2023 | main | **Absorbed as Junior Software Engineer** — from internship at Eclectus Technologies Inc.; Capataz Web and Mobile modules. |
 | 2023 | award | **Graduated BS CS (Cum Laude)** — delivered the valedictory address of the graduating batch. |
 | 2025–Present | main | **Software Engineer (Smart Farming)** — promoted at Eclectus Technologies Inc. |
@@ -259,9 +263,10 @@ There is no separate Contact section. The last section, "Get in touch", offers f
 | Title | Year | Issuer / Event | Category | Details |
 |---|---|---|---|---|
 | Cum Laude & Valedictorian | 2023 | Taguig City University | Academic Honor | Graduated BS Computer Science Cum Laude; batch Valedictorian, delivered the valedictory address. |
-| Best Research Paper | 2023 | 1st IRCMSW 2023 | Research | Best Research Paper and Certificate of International Presentation at the 1st International Research Conference on Management, Science, and Technology. |
+| Best Research Paper | 2023 | 1st IRCMSW 2023 | Research | Best Research Paper, for Eyeko, and Certificate of International Presentation at the 1st International Research Conference on Management, Science, and Technology. |
 | 3rd Place Best System | 2023 | CICT Systems Fair 2023 | Systems Fair | Eyeko computer vision app; recognized for interface design, computer vision integration, and execution. |
-| Runner-up (2nd Place) Android Dev (Microfinance) | 2022 | 11th IT Skills Olympics | Competition | Designed and programmed VestiCare, a mobile health insurance tracking system. |
+| 1st Runner-up (2nd Place) Android Dev (Microfinance) | 2022 | 11th IT Skills Olympics | Competition | Main Developer of VestiCare version 2, a mobile health insurance tracking system. |
+| 3rd Place, Philam-Lifehackers | 2020 | Philam-Lifehackers 2020 | Competition | Technology Category. Assistant Programmer of VestiCare version 1, named Step Up. |
 | Student Director | 2022–2023 | ICT-SF | Management | Elected Student Director of the Information Technology Student Federation; organized systems fair, tech seminars, outreach programs, and school activities. |
 | Gerry Roxas Leadership | 2019 | Gerry Roxas Foundation | Leadership | Gerry Roxas Leadership Award for student leadership, academic integrity, and civic service. |
 | Champion: Web Design | 2019 | Technolympics 2019 | Award | Champion in Web Design. |

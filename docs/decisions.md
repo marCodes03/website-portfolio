@@ -2,6 +2,18 @@
 
 This file records non-trivial decisions made while working on this project with Claude, so future sessions (human or AI) know *why* something was built a certain way, not just *what* was built. Newest entries at the top.
 
+## 2026-12-27 - Award facts corrected (CHG-0032)
+
+**What:** The site now states one version of each award. Spec: [CHG-0032](specs/changes/0032-correct-conflicting-facts.md).
+
+**Choices, all confirmed by the owner:**
+- The 11th IT Skills Olympics was in 2022, and the result is "1st Runner-up (2nd Place)", the wording on the award screen.
+- VestiCare has two versions: version 1 as Assistant Programmer (3rd place, Philam-Lifehackers 2020) and version 2 as Main Developer (IT Skills Olympics 2022). They stay in one experience entry, because it is one product.
+- The Best Research Paper was for Eyeko.
+- The Student Cafeteria System's Systems Fair showing moved to the 2023 Eyeko milestone, because its old milestone is now dated 2022.
+
+**Also fixed to match the content file:** "3rd Place Best System" said 2022 in the award strip (now 2023), and the content file counted 6 featured projects (now 7). A test compares the award years so they cannot drift again.
+
 ## 2026-12-27 - Eight core skills (CHG-0033)
 
 **What:** The Tech Stack opens with eight skills instead of 28. Spec: [CHG-0033](specs/changes/0033-core-skills-group.md).

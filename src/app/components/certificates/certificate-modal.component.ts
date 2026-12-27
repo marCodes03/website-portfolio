@@ -32,7 +32,9 @@ import { Certificate } from './certificates.component';
                      [class.z-10]="idx === currentImageIndex()">
                   <img [ngSrc]="img"
                        fill
-                       class="w-full h-full object-cover"
+                       class="w-full h-full"
+                       [class.object-cover]="!certificate()?.showWholeImage"
+                       [class.object-contain]="certificate()?.showWholeImage"
                        [alt]="certificate()?.title + ' slide ' + idx">
                 </div>
               }

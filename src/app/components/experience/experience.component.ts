@@ -125,7 +125,7 @@ export class ExperienceComponent {
       icon: 'work',
       achievements: [
         'Built backend services for Capataz, a cross-platform workforce management system used daily by 10,000+ employees, covering timekeeping, scheduling, billing, and reporting.',
-        'Optimized SQL queries, cutting key report load times by 50%, and maintained 80% unit test coverage across delivered modules.',
+        'Optimized SQL queries, cutting key report load times and work schedule and timekeeping transaction times by 50%, and maintained 80% unit test coverage across delivered modules.',
         'Managed version control and release workflows in Azure DevOps as part of an Agile development team.'
       ]
     },
@@ -166,15 +166,16 @@ export class ExperienceComponent {
       ]
     },
     {
-      role: 'Assistant Programmer',
-      company: 'VestiCare Application (Hackathon)',
-      location: '11th IT Skills Olympics',
-      period: '2022',
+      role: 'Main Developer, formerly Assistant Programmer',
+      company: 'VestiCare Application (Competitions)',
+      location: 'Philam-Lifehackers and 11th IT Skills Olympics',
+      period: '2020 - 2022',
       logo: 'assets/image/it-olympics-logo.jpg',
       icon: 'emoji_events',
       achievements: [
-        'Programmed an Android application for an insurance company to track, manage, and incentivize mental health insurance plans.',
-        'Won Runner-up (2nd Place) in the Android Development Microfinance Category.'
+        'An Android application for an insurance company to track, manage, and incentivize mental health insurance plans.',
+        'Version 2 (2022), Main Developer: built the version entered in the 11th IT Skills Olympics, winning 1st Runner-up (2nd Place) in Android Development, Microfinance Category.',
+        'Version 1 (2020), Assistant Programmer: helped program the first version, named Step Up, winning 3rd place in the Technology Category at Philam-Lifehackers 2020.'
       ]
     }
   ];

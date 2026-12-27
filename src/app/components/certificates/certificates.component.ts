@@ -10,6 +10,13 @@ export interface Certificate {
   description: string;
   imageUrl: string;
   images: string[];
+  /** Alt text for the photo on the card; the title is used when missing. */
+  imageAlt?: string;
+  /** CSS object-position that keeps the key part of a tall photo in view on the card. */
+  imagePosition?: string;
+  /** Shows the whole image in the pop-up instead of filling the frame, for tall phone screenshots. */
+  showWholeImage?: boolean;
+  tags?: string[];
   icon: string;
   colSpan: number;
 }
@@ -166,31 +173,35 @@ export interface Certificate {
             </div>
           </div>
 
-          <!-- Card 6: Runner-up (2nd Place) Android Dev (Microfinance) -->
-          <div class="md:col-span-12 group flex flex-col md:flex-row items-center border border-border overflow-hidden hover:border-accent dark:hover:box-glow-border transition-[border-color,box-shadow] cursor-pointer"
-               (click)="openModal(certificates[5], $event)"
-               (keydown.enter)="openModal(certificates[5], $event)"
-               tabindex="0"
-               role="button"
-               aria-haspopup="dialog"
-               [attr.aria-label]="'View certificate details for ' + certificates[5].title">
-            <div class="w-full md:w-1/3 bg-border h-48 md:h-full md:self-stretch relative overflow-hidden">
-              <img [ngSrc]="certificates[5].imageUrl"
-                   fill
-                   alt="IT Olympics"
-                   class="object-cover w-full h-full group-hover:scale-110 transition-transform duration-700">
-            </div>
-            <div class="flex-1 p-8 md:p-12 bg-surface">
-              <h3 class="font-headline-lg text-headline-lg text-text mb-4">{{ certificates[5].title }}</h3>
-              <p class="font-body-lg text-text-muted max-w-2xl">{{ certificates[5].description }}</p>
-              <div class="mt-8 flex flex-wrap gap-3">
-                <span class="bg-accent/15 text-accent dark:bg-accent/25 dark:text-accent font-label-caps text-xs px-3.5 py-1 rounded-full font-semibold">Cybersec</span>
-                <span class="bg-accent/15 text-accent dark:bg-accent/25 dark:text-accent font-label-caps text-xs px-3.5 py-1 rounded-full font-semibold">Mobile UI</span>
-                <span class="bg-accent/15 text-accent dark:bg-accent/25 dark:text-accent font-label-caps text-xs px-3.5 py-1 rounded-full font-semibold">Systems Architecture</span>
+          <!-- Wide cards: competition awards for the two VestiCare versions -->
+          @for (cert of competitionAwards; track cert.title) {
+            <div class="md:col-span-12 group flex flex-col md:flex-row items-center border border-border overflow-hidden hover:border-accent dark:hover:box-glow-border transition-[border-color,box-shadow] cursor-pointer"
+                 (click)="openModal(cert, $event)"
+                 (keydown.enter)="openModal(cert, $event)"
+                 tabindex="0"
+                 role="button"
+                 aria-haspopup="dialog"
+                 [attr.aria-label]="'View certificate details for ' + cert.title">
+              <div class="w-full md:w-1/3 bg-border h-48 md:h-full md:self-stretch relative overflow-hidden">
+                <img [ngSrc]="cert.imageUrl"
+                     fill
+                     sizes="(min-width: 768px) 33vw, 100vw"
+                     [alt]="cert.imageAlt ?? cert.title"
+                     [style.object-position]="cert.imagePosition"
+                     class="object-cover w-full h-full group-hover:scale-110 transition-transform duration-700">
               </div>
-          </div>
+              <div class="flex-1 p-8 md:p-12 bg-surface">
+                <h3 class="font-headline-lg text-headline-lg text-text mb-4">{{ cert.title }}</h3>
+                <p class="font-body-lg text-text-muted max-w-2xl">{{ cert.description }}</p>
+                <div class="mt-8 flex flex-wrap gap-3">
+                  @for (tag of cert.tags; track tag) {
+                    <span class="bg-accent/15 text-accent dark:bg-accent/25 dark:text-accent font-label-caps text-xs px-3.5 py-1 rounded-full font-semibold">{{ tag }}</span>
+                  }
+                </div>
+              </div>
+            </div>
+          }
         </div>
-      </div>
 
       <!-- Lower Marquee (Scrolls Right) -->
       <div class="relative w-full overflow-hidden mt-12 flex gap-6 select-none group pointer-events-auto">
@@ -234,8 +245,9 @@ export class CertificatesComponent {
   readonly upperMarquee = [
     { type: 'Award', title: 'Cum Laude & Valedictorian', year: '2023' },
     { type: 'Award', title: 'Best Research Paper', year: '2023' },
-    { type: 'Award', title: 'Runner-up (2nd Place) Android Dev', year: '2022' },
-    { type: 'Award', title: '3rd Place Best System', year: '2022' },
+    { type: 'Award', title: '1st Runner-up (2nd Place) Android Dev', year: '2022' },
+    { type: 'Award', title: '3rd Place Best System', year: '2023' },
+    { type: 'Award', title: '3rd Place, Philam-Lifehackers', year: '2020' },
     { type: 'Award', title: 'Champion: Web Design', year: '2019' }
   ];
 
@@ -279,7 +291,7 @@ export class CertificatesComponent {
       category: 'Research',
       year: '2023',
       subtitle: '1st IRCMSW 2023',
-      description: 'Awarded Best Research Paper and received Certificate of International Presentation at the 1st International Research Conference on Management, Science, and Technology.',
+      description: 'Awarded Best Research Paper for Eyeko and received Certificate of International Presentation at the 1st International Research Conference on Management, Science, and Technology.',
       imageUrl: 'assets/image/awards/awards-best-paper.webp',
       images: [
         'assets/image/awards/awards-best-paper.webp',
@@ -317,19 +329,41 @@ export class CertificatesComponent {
       colSpan: 4
     },
     {
-      title: 'Runner-up (2nd Place) Android Dev (Microfinance)',
+      title: '1st Runner-up (2nd Place) Android Dev (Microfinance)',
       category: 'Competition',
       year: '2022',
       subtitle: '11th IT Skills Olympics',
-      description: 'Won Runner-up (2nd Place) in Android Development (Microfinance Category) for designing and programming VestiCare, an innovative mobile health insurance tracking system.',
+      description: 'Won 1st Runner-up (2nd Place) in Android Development (Microfinance Category) as Main Developer of VestiCare version 2, an innovative mobile health insurance tracking system.',
       imageUrl: 'assets/image/awards/awards-it-olympics.webp',
       images: [
         'assets/image/awards/awards-it-olympics.webp'
       ],
+      imageAlt: 'IT Olympics',
+      tags: ['Cybersec', 'Mobile UI', 'Systems Architecture'],
       icon: 'workspace_premium',
+      colSpan: 12
+    },
+    {
+      title: '3rd Place, Philam-Lifehackers',
+      category: 'Competition',
+      year: '2020',
+      subtitle: 'Philam-Lifehackers 2020',
+      description: 'Won 3rd place in the Technology Category as Assistant Programmer of VestiCare version 1, named Step Up, the first version of the mobile health insurance tracking system.',
+      imageUrl: 'assets/image/project-philamlife-stepup-app.webp',
+      images: [
+        'assets/image/project-philamlife-stepup-app.webp'
+      ],
+      imageAlt: 'VestiCare version 1, the Philam Step Up app loading screen',
+      imagePosition: '50% 28%',
+      showWholeImage: true,
+      tags: ['Technology Category', 'Mobile App'],
+      icon: 'emoji_events',
       colSpan: 12
     }
   ];
+
+  /** Shown as full-width cards with a photo, newest first. */
+  readonly competitionAwards = this.certificates.slice(5);
 
   openModal(cert: Certificate, event: Event) {
     event.stopPropagation();

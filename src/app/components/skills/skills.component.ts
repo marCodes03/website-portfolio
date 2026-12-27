@@ -216,7 +216,7 @@ export class SkillsComponent {
         { name: 'Agile & Scrum', icon: 'sync', proficiency: 100 },
         { name: 'Git & Azure DevOps', icon: 'devicon-git-plain text-[#f05032]', proficiency: 100 },
         { name: 'Version Control', icon: 'account_tree', proficiency: 100 },
-        { name: 'Web Design & Layouts', icon: 'web', proficiency: 100 }
+        { name: 'Web Design & Layouts', icon: 'web', proficiency: 80 }
       ]
     }
   ];
