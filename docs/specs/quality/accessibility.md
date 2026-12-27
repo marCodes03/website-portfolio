@@ -45,3 +45,4 @@ Applies project-wide; shared pieces in `src/styles.css` (`.skip-link`, reduced-m
 - 2026-11-18: amended by [CHG-0011](../changes/0011-safe-scroll-reveal.md) (scroll reveal never leaves content hidden).
 - 2026-11-19: amended by [CHG-0008](../changes/0008-taste-skill-accessibility-fixes.md) (taste-skill checker fixes: focus ring and stops, 44px tap targets, no hidden content without JS or under reduced motion).
 - 2026-11-19: amended by [CHG-0012](../changes/0012-automated-axe-check.md) (`npm run test:a11y` runs axe across themes, widths and interactive states).
+- 2026-12-27: amended by [CHG-0030](../changes/0030-ci-checks-on-pull-requests.md) (the axe check runs on every pull request).
