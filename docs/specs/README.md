@@ -83,5 +83,6 @@ Behavioural specifications for the portfolio site. A spec says **what the site m
 | [0024](changes/0024-chat-knowledge-base-pipeline.md) | Chat knowledge base pipeline; generated module untracked (catch-up) | implemented |
 | [0025](changes/0025-public-assets-and-seo-files.md) | Public assets, icons, robots.txt, sitemap.xml, meta tags (catch-up) | implemented |
 | [0026](changes/0026-fintrack-project-and-source-link.md) | FinTrack project and a separate "View Source" link in the project modal | implemented |
+| [0028](changes/0028-dependency-security-update.md) | Update packages with known security issues | implemented |
 
-The next number is **0027**. New drafts need your approval before any code is written.
+The next number is **0037**: 0027 and 0029 to 0036 are taken by drafts that are not committed yet. New drafts need your approval before any code is written.

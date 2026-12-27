@@ -40,3 +40,4 @@ Not applicable.
 
 ## Change log
 - 2026-11-18: baseline written from code.
+- 2026-12-27: amended by [CHG-0028](../changes/0028-dependency-security-update.md) (package security updates; no behaviour change).
