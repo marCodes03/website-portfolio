@@ -54,8 +54,8 @@ const angularApp = new AngularNodeAppEngine({
   allowedHosts: ['localhost', '127.0.0.1']
 });
 
-// JSON Body Parser Middleware (small cap: chat and contact payloads are tiny)
-app.use(express.json({ limit: '16kb' }));
+// JSON Body Parser Middleware (small cap: a chat question with its history is the largest payload)
+app.use(express.json({ limit: '32kb' }));
 
 /**
  * Mounts a Vercel-style `(Request) => Response` handler from api/ on the local

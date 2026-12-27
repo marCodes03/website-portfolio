@@ -50,3 +50,4 @@ Chat history is in memory only and is lost on reload. Rate limit: 10 requests pe
 - 2026-11-19: amended by [CHG-0022](../changes/0022-chat-thinking-indicator.md): a thinking bubble with three wave dots while waiting, "Still working on it..." after 8 seconds, and replies typed out at about 80 characters per second with a Skip control (instant under reduced motion).
 - 2026-11-19: amended by [CHG-0013](../changes/0013-layout-rhythm.md) (layout rhythm).
 - 2026-11-19: amended by [CHG-0023](../changes/0023-api-hardening-and-clock.md) (replies capped at 400 tokens; timestamps from ClockService) and [CHG-0024](../changes/0024-chat-knowledge-base-pipeline.md) (knowledge base pipeline).
+- 2026-12-27: amended by [CHG-0031](../changes/0031-chat-memory-and-model.md) (sends up to 6 earlier messages; model is `gemini-3.5-flash-lite`).
