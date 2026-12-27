@@ -133,7 +133,9 @@ Proficiency is one of five levels. Equivalent is the label for that level.
 | 40% | Developing | Practical basics; needs reference or guidance on harder tasks. |
 | 20% | Familiar | Introductory exposure; can read and make small changes. |
 
-Skills are shown in three depth groups, each skill once: **Primary** (100% Expert and 80% Advanced), **Working** (60% Proficient), **Familiar** (40% Developing and 20% Familiar). Within a group they are ordered by proficiency, then name. Where a skill appears in more than one table, the highest level counts.
+**Core skills (the main tech stack, what Marco builds with every day), in this order:** C# & .NET Core, ASP.NET, Entity Framework, REST API, Angular, TypeScript, SQL Server, Git & Azure DevOps. When asked about the main tech stack, name these first.
+
+Skills are shown in four groups, each skill once: **Core** (exactly the eight above, chosen by hand and not by percentage), **Also experienced with** (every other skill at 100% Expert or 80% Advanced), **Working** (60% Proficient), **Familiar** (40% Developing and 20% Familiar). Outside Core, skills are ordered by proficiency, then name. Where a skill appears in more than one table, the highest level counts.
 
 ### Backend
 | Skill | Proficiency | Equivalent |
@@ -150,7 +152,7 @@ Skills are shown in three depth groups, each skill once: **Primary** (100% Exper
 ### Frontend
 | Skill | Proficiency | Equivalent |
 |---|---|---|
-| Angular (JS & v14+) | 80% | Advanced |
+| Angular | 80% | Advanced |
 | React JS | 80% | Advanced |
 | JavaScript & Bootstrap | 60% | Proficient |
 | HTML5 & CSS / Sass | 80% | Advanced |
@@ -162,7 +164,7 @@ Skills are shown in three depth groups, each skill once: **Primary** (100% Exper
 | Skill | Proficiency | Equivalent |
 |---|---|---|
 | Relational Database | 100% | Expert |
-| MSSQL | 80% | Advanced |
+| SQL Server | 80% | Advanced |
 | MySQL | 80% | Advanced |
 | AWS | 80% | Advanced |
 | Microsoft Azure | 80% | Advanced |

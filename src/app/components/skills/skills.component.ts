@@ -20,6 +20,18 @@ interface SkillGroup {
   skills: SkillItem[];
 }
 
+/** The main tech stack, in display order. Chosen by hand: mirrors "Core skills" in docs/portfolio-content.md. */
+export const CORE_SKILLS = [
+  'C# & .NET Core',
+  'ASP.NET',
+  'Entity Framework',
+  'REST API',
+  'Angular',
+  'TypeScript',
+  'SQL Server',
+  'Git & Azure DevOps'
+];
+
 @Component({
   selector: 'app-skills',
   template: `
@@ -38,11 +50,11 @@ interface SkillGroup {
                 <h3 [id]="'skills-group-' + group.id" class="font-headline-md text-headline-md text-text font-bold">{{ group.title }}</h3>
                 <p class="font-body-md text-body-md text-text-muted">{{ group.note }}</p>
               </div>
-              @if (group.id === 'primary') {
-              <ul class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 justify-center list-none p-0 m-0">
+              @if (group.id === 'core') {
+              <ul class="grid grid-cols-2 md:grid-cols-4 gap-4 justify-center list-none p-0 m-0">
                   @for (skill of group.skills; track skill.name) {
                     <li>
-                      <div class="skill-card-container aspect-square w-full">
+                      <div class="skill-card-container aspect-square sm:aspect-[4/3] md:aspect-square lg:aspect-[4/3] w-full">
                                     <div class="skill-card-inner">
                                       <!-- Front Face -->
                                       <div class="skill-card-front p-4 flex flex-col items-center justify-center gap-3 text-center select-none shadow-md">
@@ -141,7 +153,7 @@ export class SkillsComponent {
       title: 'Frontend Engineering',
       icon: 'code',
       skills: [
-        { name: 'Angular (JS & v14+)', icon: 'devicon-angularjs-plain text-[#dd0031]', proficiency: 80 },
+        { name: 'Angular', icon: 'devicon-angularjs-plain text-[#dd0031]', proficiency: 80 },
         { name: 'React JS', icon: 'devicon-react-original text-[#61dafb]', proficiency: 80 },
         { name: 'JavaScript & Bootstrap', icon: 'devicon-javascript-plain text-[#f7df1e]', proficiency: 60 },
         { name: 'HTML5 & CSS / Sass', icon: 'devicon-html5-plain text-[#e34f26]', proficiency: 80 },
@@ -156,7 +168,7 @@ export class SkillsComponent {
       icon: 'database',
       skills: [
         { name: 'Relational Database', icon: 'database', proficiency: 100 },
-        { name: 'MSSQL', icon: 'devicon-microsoftsqlserver-plain text-[#cc292b]', proficiency: 80 },
+        { name: 'SQL Server', icon: 'devicon-microsoftsqlserver-plain text-[#cc292b]', proficiency: 80 },
         { name: 'MySQL', icon: 'devicon-mysql-plain text-[#00758f]', proficiency: 80 }
       ]
     },
@@ -209,7 +221,7 @@ export class SkillsComponent {
     }
   ];
 
-  /** Each skill once (highest level wins), grouped by depth, ordered by level then name. */
+  /** Each skill once (highest level wins): the core skills first, then the rest by depth, ordered by level then name. */
   readonly groups = computed<SkillGroup[]>(() => {
     const best = new Map<string, SkillItem>();
     for (const category of this.categories) {
@@ -223,10 +235,13 @@ export class SkillsComponent {
     const sorted = [...best.values()].sort(
       (x, y) => y.proficiency - x.proficiency || x.name.localeCompare(y.name)
     );
+    const core = CORE_SKILLS.flatMap(name => best.get(name) ?? []);
+    const others = sorted.filter(skill => !CORE_SKILLS.includes(skill.name));
     return [
-      { id: 'primary', title: 'Primary', note: 'Expert and Advanced: what I build with every day.', skills: sorted.filter(k => k.proficiency >= 80) },
-      { id: 'working', title: 'Working', note: 'Proficient: solid working knowledge.', skills: sorted.filter(k => k.proficiency >= 60 && k.proficiency < 80) },
-      { id: 'familiar', title: 'Familiar', note: 'Developing and Familiar: practical basics.', skills: sorted.filter(k => k.proficiency < 60) }
+      { id: 'core', title: 'Core', note: 'What I build with every day.', skills: core },
+      { id: 'experienced', title: 'Also experienced with', note: 'Other skills at Expert or Advanced level.', skills: others.filter(k => k.proficiency >= 80) },
+      { id: 'working', title: 'Working', note: 'Proficient: solid working knowledge.', skills: others.filter(k => k.proficiency >= 60 && k.proficiency < 80) },
+      { id: 'familiar', title: 'Familiar', note: 'Developing and Familiar: practical basics.', skills: others.filter(k => k.proficiency < 60) }
     ].filter(group => group.skills.length > 0);
   });
 
