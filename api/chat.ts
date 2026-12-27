@@ -1,5 +1,5 @@
 import { buildCorsHeaders, checkRateLimit, jsonResponse } from './_lib/request-guard';
-import { FALLBACK_REPLY, MAX_MESSAGE_LENGTH, getChatReply } from './_lib/chat-assistant';
+import { FALLBACK_REPLY, MAX_MESSAGE_LENGTH, getChatReply, parseHistory } from './_lib/chat-assistant';
 
 export const config = {
   runtime: 'edge',
@@ -24,7 +24,7 @@ export default async function handler(req: Request) {
   }
 
   try {
-    const body: { message?: unknown } | null = await req.json().catch(() => null);
+    const body: { message?: unknown; history?: unknown } | null = await req.json().catch(() => null);
     const message = body?.message;
 
     if (typeof message !== 'string' || !message.trim()) {
@@ -34,13 +34,18 @@ export default async function handler(req: Request) {
       return jsonResponse({ error: `Message must be ${MAX_MESSAGE_LENGTH} characters or fewer` }, 400, corsHeaders);
     }
 
+    const history = parseHistory(body?.history);
+    if (!history) {
+      return jsonResponse({ error: 'Invalid "history" field in request body' }, 400, corsHeaders);
+    }
+
     const apiKey = process.env['GEMINI_API_KEY'];
     if (!apiKey) {
       console.error('Missing GEMINI_API_KEY environment variable');
       return jsonResponse({ error: 'Server configuration error' }, 500, corsHeaders);
     }
 
-    const reply = await getChatReply(apiKey, message);
+    const reply = await getChatReply(apiKey, message, history);
     return jsonResponse({ reply }, 200, corsHeaders);
   } catch (error: unknown) {
     // Log details server-side only; never return them to the client.

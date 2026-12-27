@@ -2,6 +2,15 @@
 
 This file records non-trivial decisions made while working on this project with Claude, so future sessions (human or AI) know *why* something was built a certain way, not just *what* was built. Newest entries at the top.
 
+## 2026-12-27 - Chat memory and model (CHG-0031)
+
+**What:** Each question is sent with up to 6 earlier messages, and the model is `gemini-3.5-flash-lite`. Spec: [CHG-0031](specs/changes/0031-chat-memory-and-model.md).
+
+**Choices:**
+- The browser holds the conversation and the server stores nothing, so there is no chat log to protect. The server re-checks every limit, because a request can be made by hand.
+- `gemini-2.5-flash` was already being redirected to this model, so answers should not change in style.
+- The 400-token reply cap stays: this model does almost no thinking by default, so the cap is not used up before the answer.
+
 ## 2026-12-27 - Tests and pull request checks (CHG-0029, CHG-0030)
 
 **What:** Added tests for the contact API, chat API, rate limiter and contact dialog, and a GitHub Actions workflow that runs them with the build and the axe check. Specs: [CHG-0029](specs/changes/0029-automated-tests-for-key-flows.md), [CHG-0030](specs/changes/0030-ci-checks-on-pull-requests.md).

@@ -10,9 +10,13 @@ interface Message {
   sender: 'user' | 'bot';
   text: string;
   timestamp: Date;
+  /** Written by the page, not by the model (greeting, failure apology), so never sent back as history. */
+  local?: true;
 }
 
 const MAX_MESSAGE_LENGTH = 500;
+/** Earlier messages sent with each question so follow-ups make sense (CHG-0031). */
+const MAX_HISTORY = 6;
 
 /** Reply typing speed (CHG-0022): characters per second, time-based. */
 const TYPING_CHARS_PER_SECOND = 80;
@@ -238,7 +242,8 @@ export class ChatBotComponent {
       id: 0,
       sender: 'bot',
       text: "Hi! I am marCodes Bot, Marco's AI assistant. 🤖\n\nAsk me anything about Marco's software engineering experience, background, stack, or certifications!",
-      timestamp: this.clock.now()
+      timestamp: this.clock.now(),
+      local: true
     }
   ]);
   readonly isTyping = signal(false);
@@ -336,6 +341,7 @@ export class ChatBotComponent {
 
     this.rotateChips();
     this.finishTyping();
+    const history = this.recentHistory();
     this.addMessage('user', trimmed);
     this.input.reset();
     this.isTyping.set(true);
@@ -343,25 +349,32 @@ export class ChatBotComponent {
     this.clearSlowTimer();
     this.slowTimer = setTimeout(() => this.slowReply.set(true), SLOW_REPLY_MS);
 
-    this.http.post<{ reply?: string }>('/api/chat', { message: trimmed }).subscribe({
+    this.http.post<{ reply?: string }>('/api/chat', { message: trimmed, history }).subscribe({
       next: (response) => {
         this.stopWaiting();
         if (response.reply) {
           this.addTypedReply(response.reply);
         } else {
-          this.addMessage('bot', FALLBACK_REPLY);
+          this.addMessage('bot', FALLBACK_REPLY, true);
         }
       },
       error: (err: unknown) => {
         console.error('Chat Bot API Error:', err);
         this.stopWaiting();
-        this.addMessage('bot', FALLBACK_REPLY);
+        this.addMessage('bot', FALLBACK_REPLY, true);
       }
     });
   }
 
-  private addMessage(sender: Message['sender'], text: string): Message {
-    const message: Message = { id: this.nextId++, sender, text, timestamp: this.clock.now() };
+  private recentHistory() {
+    return this.messages()
+      .filter(message => !message.local)
+      .slice(-MAX_HISTORY)
+      .map(({ sender, text }) => ({ role: sender === 'user' ? 'user' : 'model', text }));
+  }
+
+  private addMessage(sender: Message['sender'], text: string, local?: true): Message {
+    const message: Message = { id: this.nextId++, sender, text, timestamp: this.clock.now(), local };
     this.messages.update(msgs => [...msgs, message]);
     return message;
   }
