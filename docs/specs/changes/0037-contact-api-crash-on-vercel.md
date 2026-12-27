@@ -18,6 +18,7 @@ On the live site `/api/contact` fails with `500 FUNCTION_INVOCATION_FAILED`, so 
 - **R3.** `src/server.ts` mounts the new export, so local behaviour does not change.
 - **R4.** Validation, rate limiting, responses and the email format do not change.
 - **R5.** The chat API does not change.
+- **R6.** `package.json` sets `"type": "module"`, so Node treats the function as an ES module without having to detect it.
 
 ## Acceptance criteria
 - [ ] AC1. On the live site, opening `/api/contact` returns 405 `{"error":"Method not allowed"}` instead of a crash page.
@@ -36,10 +37,11 @@ If the Upstash variables are missing on Vercel, the API returns 503 by design (C
 Automatic checks for this kind of failure; add a check that loads the built function to CHG-0030.
 
 ## Files
-`api/contact.ts`, `src/server.ts`.
+`api/contact.ts`, `src/server.ts`, `package.json`.
 
 ## Related
 [CHG-0023](0023-api-hardening-and-clock.md), [CHG-0028](0028-dependency-security-update.md), [Vercel Node.js functions](https://vercel.com/docs/functions/runtimes/node-js).
 
 ## Change log
 - 2026-12-27: created, approved and implemented. AC3 (a real message) is checked after deploy.
+- 2026-12-27: R6 added. R1-R3 were deployed and the live function still crashed.
