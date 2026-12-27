@@ -82,7 +82,7 @@ const mountApiHandler =
   };
 
 app.all('/api/chat', mountApiHandler(chatHandler));
-app.all('/api/contact', mountApiHandler(contactHandler));
+app.all('/api/contact', mountApiHandler(contactHandler.fetch));
 
 /**
  * Serve static files from /browser
