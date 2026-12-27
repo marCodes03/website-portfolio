@@ -42,3 +42,4 @@ Known inconsistency: the UI requires `subject` but the API accepts it as optiona
 - 2026-11-18: baseline written from code.
 - 2026-11-18: amended by [CHG-0001](../changes/0001-contact-subject-consistency.md) (Contact subject validated the same in form and API). Any "known gap" above that this resolves is now closed.
 - 2026-11-18: refactor, no behaviour change: responses now go through the shared jsonResponse helper.
+- 2026-12-27: amended by [CHG-0028](../changes/0028-dependency-security-update.md) (package security updates; no behaviour change).
