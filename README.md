@@ -10,8 +10,7 @@ a contact form) deployed as Vercel functions.
 - **SSR:** `@angular/ssr` + Express (`src/server.ts`)
 - **Serverless API** (`api/`, deployed as Vercel Functions):
   - `api/chat.ts` — AI chat widget, powered by Google Gemini (`@google/genai`), edge runtime
-  - `api/contact.ts` — contact form email delivery via `nodemailer` over Gmail SMTP, Node.js runtime
-    (not edge — nodemailer needs Node's `net`/`tls` modules)
+  - `api/contact.ts` — contact form email delivery via the [Resend](https://resend.com) API, Node.js runtime
 
 ## Prerequisites
 
@@ -31,11 +30,9 @@ a contact form) deployed as Vercel functions.
    GEMINI_API_KEY=your-gemini-api-key
 
    # Required for the contact form (api/contact.ts)
-   # EMAIL_USER is the Gmail address that sends and receives the mail.
-   # EMAIL_APP_PASSWORD is a Gmail App Password, NOT your normal Gmail password.
-   # Generate one at https://myaccount.google.com/apppasswords (requires 2-Step Verification).
-   EMAIL_USER=your-gmail-address@gmail.com
-   EMAIL_APP_PASSWORD=your-16-char-app-password
+   # Create a key with "Sending access" at https://resend.com/api-keys. The Resend account must use
+   # the same email as RECIPIENT in api/contact.ts, or Resend refuses to deliver.
+   RESEND_API_KEY=your-resend-api-key
    ```
    These env vars are read by the `api/` serverless functions. For local full-stack testing
    (API routes included) use the [Vercel CLI](https://vercel.com/docs/cli) (`vercel dev`), which
@@ -85,7 +82,7 @@ There is no end-to-end test setup configured.
 
 The site is set up to deploy on [Vercel](https://vercel.com): the Angular build output and the
 `api/` directory are both picked up automatically by Vercel's framework detection. Set
-`GEMINI_API_KEY`, `EMAIL_USER`, and `EMAIL_APP_PASSWORD` as environment variables in the Vercel
+`GEMINI_API_KEY` and `RESEND_API_KEY` as environment variables in the Vercel
 project settings — the local `.env` file is not deployed.
 
 ## Project structure
