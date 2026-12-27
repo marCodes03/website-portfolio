@@ -2,6 +2,24 @@
 
 This file records non-trivial decisions made while working on this project with Claude, so future sessions (human or AI) know *why* something was built a certain way, not just *what* was built. Newest entries at the top.
 
+## 2026-12-27 - Packages updated, outdated CV copies removed (CHG-0028)
+
+**What:** Regenerated `package-lock.json` (Angular 22.0.0 to 22.3.x), moved `nodemailer` from 8 to 11, and removed `@types/nodemailer` (types now ship with the package) and `heic-convert` (unused). `npm audit` went from 56 issues to 0. Deleted the two outdated CV copies; the CV linked from the site is unchanged. `main` also gains the FinTrack work (CHG-0026), which was live but never merged. Spec: [CHG-0028](specs/changes/0028-dependency-security-update.md).
+
+**Choices:**
+- The lockfile was regenerated because `npm audit fix` crashes here with npm 10.9 and only partly works with 11.13.0. Use the npm version in `package.json`.
+- `axe-core` is held at 4.10.x. Version 4.14 adds a label rule that fails existing controls; fixing those labels is a separate change.
+
+## 2026-11-21 - FinTrack project and "View Source" link: CHG-0026 drafted
+
+**What:** User asked for a new FinTrack project, an optional `githubUrl` on `Project`, and a "View Source" outline button in the project modal. AGENTS.md requires a spec first, so [CHG-0026](specs/changes/0026-fintrack-project-and-source-link.md) is `draft` and no component code is changed yet. The copy was added to `docs/portfolio-content.md` first (source of truth).
+
+**Choices:**
+- Copy taken from the user's brief; the em dash in the auth bullet became a comma (house style).
+- The screenshots are in Downloads as `02-dashboard`, `03-budget-plans`, `01-login`, `04-transactions`; the brief wants `public/assets/image/project-fintrack-*.png`. Copy after approval, mapping by name.
+- Login and transactions screenshots stay unused; a thumbnail strip is only suggested in the spec's Out of scope.
+- Placed 4th in the carousel (user request after the first implementation), in both the component and the content file; R2 and the acceptance criterion amended to match.
+
 ## 2026-11-19 - Pre-push review fixes (CHG-0023 to CHG-0025)
 
 **What:** A /code-review and /security-review pass over `main..HEAD` plus the working tree found no committed secrets (`.env` is gitignored) but several issues. The user chose to fix: the specs README table (blank lines broke it), `.impeccable/` cache and audit output ignored, rate limiter hardening, a Gemini output cap, and the `new Date()` uses. Spec: [CHG-0023](specs/changes/0023-api-hardening-and-clock.md).
