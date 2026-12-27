@@ -92,7 +92,7 @@ project settings — the local `.env` file is not deployed.
 
 ```
 src/app/components/   Angular standalone components, one per page section
-src/app/assets/files/  Resume PDF, referenced directly by the Hero component's download link
+public/assets/files/   Resume PDF, referenced directly by the Hero component's download link
 src/app/assets/image/  NOTE: not wired into angular.json's assets config, so it is not actually
                        served at runtime - it's a leftover duplicate of public/assets/image/.
                        See docs/decisions.md for details.
