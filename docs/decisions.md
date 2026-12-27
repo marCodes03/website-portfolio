@@ -2,6 +2,15 @@
 
 This file records non-trivial decisions made while working on this project with Claude, so future sessions (human or AI) know *why* something was built a certain way, not just *what* was built. Newest entries at the top.
 
+## 2026-12-27 - Contact form sends through Resend (CHG-0038)
+
+**What:** Replaced `nodemailer` over Gmail with Resend's HTTP API. The Gmail settings had never been added to Vercel, so the form could not send even once it loaded. Spec: [CHG-0038](specs/changes/0038-contact-email-via-resend.md).
+
+**Choices:**
+- The owner picked Resend over a Gmail app password: a sending-only key cannot read a mailbox.
+- Plain `fetch`, no Resend package: one request does not justify a dependency.
+- Resend's shared sender, so no domain is needed. It only delivers to the Resend account's own address, so the recipient is fixed in `api/contact.ts`.
+
 ## 2026-12-27 - Contact form API crashed on Vercel (CHG-0037)
 
 **What:** `/api/contact` returned `FUNCTION_INVOCATION_FAILED` on the live site, so the contact form could not send. The shared import had no `.js` extension, which Vercel's unbundled ES module output needs. Fixed the import and switched to the `export default { fetch }` form that Vercel documents. Spec: [CHG-0037](specs/changes/0037-contact-api-crash-on-vercel.md).
