@@ -1,5 +1,6 @@
 import nodemailer from 'nodemailer';
-import { buildCorsHeaders, checkRateLimit, jsonResponse } from './_lib/request-guard';
+// Vercel runs this file as an ES module without bundling it, so the .js extension is required (CHG-0037).
+import { buildCorsHeaders, checkRateLimit, jsonResponse } from './_lib/request-guard.js';
 
 // NOTE: deliberately NOT edge runtime (unlike api/chat.ts) — nodemailer needs
 // Node's net/tls modules, which the edge runtime does not provide. This runs
@@ -24,7 +25,7 @@ function escapeHtml(value: string): string {
     .replace(/'/g, '&#39;');
 }
 
-export default async function handler(req: Request) {
+async function handler(req: Request): Promise<Response> {
   const corsHeaders = buildCorsHeaders();
 
   // Handle CORS preflight request
@@ -96,3 +97,6 @@ export default async function handler(req: Request) {
     return jsonResponse({ error: 'Failed to send message. Please try again later.' }, 500, corsHeaders);
   }
 }
+
+// Vercel's Node.js runtime calls `fetch` with a web Request. A plain default function would get (req, res) instead.
+export default { fetch: handler };
