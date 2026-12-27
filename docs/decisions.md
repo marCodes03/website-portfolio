@@ -6,6 +6,8 @@ This file records non-trivial decisions made while working on this project with 
 
 **What:** `/api/contact` returned `FUNCTION_INVOCATION_FAILED` on the live site, so the contact form could not send. The shared import had no `.js` extension, which Vercel's unbundled ES module output needs. Fixed the import and switched to the `export default { fetch }` form that Vercel documents. Spec: [CHG-0037](specs/changes/0037-contact-api-crash-on-vercel.md).
 
+**Follow-up (same day):** the import and export fix was deployed and the function still crashed. The built file is ES module code, but `package.json` did not say so, and it only loads if Node detects that by itself. With detection off, the crash reproduces locally; `"type": "module"` fixes it. The Vercel log was not available, so confirm on the preview before merging.
+
 **Why it was missed:** `ng serve` and the Express server bundle the API code, so it always worked locally. `api/chat.ts` was not affected; it is an Edge function. Any new Node.js function under `api/` must use `.js` in relative imports. `/api/contact` should be opened after each deploy: 405 means it loaded.
 
 ## 2026-12-27 - Packages updated, outdated CV copies removed (CHG-0028)
