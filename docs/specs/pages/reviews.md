@@ -1,9 +1,10 @@
 ---
 id: pages/reviews
 title: Client feedback (reviews)
-status: implemented
+status: superseded
 created: 2026-11-18
 amends: []
+superseded_by: CHG-0035
 ---
 
 # Client Feedback (`#reviews`)
@@ -38,3 +39,4 @@ Avatar images need meaningful or empty `alt` (unverified which). Star glyphs are
 ## Change log
 - 2026-11-18: baseline written from code.
 - 2026-11-18: corrected: the baseline wrongly implied the section is rendered; it is unmounted. See [CHG-0009](../changes/0009-remove-dead-feedbacks-nav-link.md).
+- 2026-12-27: superseded by [CHG-0035](../changes/0035-image-weight-and-leftovers.md); the component and its placeholder photos were deleted.

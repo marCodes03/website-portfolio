@@ -17,28 +17,18 @@ export class ThemeToggleComponent {
   readonly isDark = signal(false);
 
   constructor() {
-    afterNextRender(() => {
-      const savedTheme = localStorage.getItem('theme');
-      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-      
-      const shouldBeDark = savedTheme === 'dark' || (!savedTheme && prefersDark);
-      this.isDark.set(shouldBeDark);
-      this.applyTheme(shouldBeDark);
-    });
+    // The inline script in index.html has already picked the theme; only read the result.
+    afterNextRender(() => this.isDark.set(document.documentElement.classList.contains('dark')));
   }
 
   toggleTheme() {
     const nextDark = !this.isDark();
     this.isDark.set(nextDark);
-    this.applyTheme(nextDark);
-    localStorage.setItem('theme', nextDark ? 'dark' : 'light');
-  }
-
-  private applyTheme(dark: boolean) {
-    if (dark) {
-      document.documentElement.classList.add('dark');
-    } else {
-      document.documentElement.classList.remove('dark');
+    document.documentElement.classList.toggle('dark', nextDark);
+    try {
+      localStorage.setItem('theme', nextDark ? 'dark' : 'light');
+    } catch {
+      // Storage is blocked: the choice lasts for this visit only.
     }
   }
 }
