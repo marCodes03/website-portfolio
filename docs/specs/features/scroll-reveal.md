@@ -38,3 +38,4 @@ Server-rendered and no-JavaScript visitors see all sections fully visible, becau
 - 2026-11-18: baseline written from code.
 - 2026-11-18: amended by [CHG-0011](../changes/0011-safe-scroll-reveal.md) (safe scroll reveal: not hidden when already in view, not applied without IntersectionObserver or under reduced motion, threshold 0 so tall sections reveal).
 - 2026-12-28: amended by [CHG-0039](../changes/0039-sections-do-not-move-when-they-appear.md): sections fade in without moving.
+- 2026-12-28: amended by [CHG-0034](../changes/0034-case-study-pages.md): the effect moved to the home page component; other pages do not use it.

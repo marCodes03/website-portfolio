@@ -1,4 +1,6 @@
 import { Component, signal, computed, afterNextRender, inject, DestroyRef } from '@angular/core';
+import { NavigationEnd, Router } from '@angular/router';
+import { filter, take } from 'rxjs';
 
 interface NavItem {
   readonly id: string;
@@ -163,6 +165,12 @@ export class HeaderComponent {
 
   constructor() {
     const destroyRef = inject(DestroyRef);
+
+    // Every page opens with a full load, so the first navigation tells which page this is.
+    const router = inject(Router);
+    router.events.pipe(filter(event => event instanceof NavigationEnd), take(1)).subscribe(() => {
+      this.activeSection.set(router.routerState.snapshot.root.firstChild?.data['section'] ?? '');
+    });
 
     afterNextRender(() => {
       // Expose the real header height so the hero can fill exactly the rest of the first screen.

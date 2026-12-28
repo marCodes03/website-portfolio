@@ -11,6 +11,7 @@ export interface Project {
   icon?: string;
   link?: string;
   githubUrl?: string;
+  caseStudyUrl?: string;
   skills: string[];
   contributions: string[];
 }
@@ -138,6 +139,7 @@ export class PortfolioComponent {
       category: 'WEB APPLICATION',
       description: 'An enterprise construction management and operations web platform that streamlines project tracking, staff management, and workflows. Built backend and frontend systems using Angular, C#, and SQL.',
       link: 'https://capataz.ph/',
+      caseStudyUrl: '/projects/capataz',
       imageUrl: 'assets/image/project-capataz-web-app.webp',
       skills: ['Angular', 'C#', 'SQL Server', 'ASP.NET Core', 'TypeScript', 'RESTful API'],
       contributions: [
@@ -152,6 +154,7 @@ export class PortfolioComponent {
       category: 'MOBILE APPLICATION',
       description: 'An enterprise mobile application designed for on-site construction workers to report attendance, log project progress, and track resources in real-time.',
       link: 'https://capataz.ph/',
+      caseStudyUrl: '/projects/capataz',
       imageUrl: 'assets/image/project-capataz-mobile-app.webp',
       skills: ['Ionic', 'Angular', 'ASP.NET Core', 'TypeScript', 'C#', 'GPS API'],
       contributions: [
@@ -167,6 +170,7 @@ export class PortfolioComponent {
       description: 'A full-stack budgeting app focused on planning spending ahead rather than just logging it after the fact. Built with Angular 22 (standalone components + Signals) and an Express/Prisma/PostgreSQL API, with JWT-based auth, bcrypt password hashing, rate limiting on the sign-in, code and password endpoints, and email verification.',
       link: 'https://fintrack-marcodes.vercel.app/',
       githubUrl: 'https://github.com/marCodes03/fintrack-web',
+      caseStudyUrl: '/projects/fintrack',
       imageUrl: 'assets/image/project-fintrack-dashboard.webp',
       modalImageUrl: 'assets/image/project-fintrack-budget-plans.webp',
       skills: ['Angular 22', 'Signals', 'Tailwind CSS 4', 'Node.js', 'Express 5', 'Prisma', 'PostgreSQL', 'JWT Auth'],

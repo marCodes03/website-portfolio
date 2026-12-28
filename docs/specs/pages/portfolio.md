@@ -45,3 +45,4 @@ Image missing: the card shows a placeholder icon frame. Very long titles wrap. T
 - 2026-11-21: amended by [CHG-0026](../changes/0026-fintrack-project-and-source-link.md) (FinTrack project; optional `githubUrl` and a "View Source" button in the project modal).
 - 2026-12-27: amended by [CHG-0032](../changes/0032-correct-conflicting-facts.md): VestiCare lists the role and result of each version.
 - 2026-12-28: amended by [CHG-0040](../changes/0040-correct-smart-farming-and-fintrack-claims.md): claims corrected.
+- 2026-12-28: amended by [CHG-0034](../changes/0034-case-study-pages.md): the Capataz and FinTrack pop-ups link to their case study.

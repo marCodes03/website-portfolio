@@ -73,8 +73,15 @@ import { Project } from './portfolio.component';
               </div>
             </div>
 
-            @if (project()?.link || project()?.githubUrl) {
+            @if (project()?.link || project()?.githubUrl || project()?.caseStudyUrl) {
               <div class="pt-4 flex flex-wrap justify-end gap-3">
+                @if (project()?.caseStudyUrl) {
+                  <a [href]="project()?.caseStudyUrl"
+                     class="px-6 py-3 min-h-11 border border-accent text-accent font-semibold rounded-xl hover:bg-accent/10 transition-colors inline-flex items-center gap-2 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+                    <span>Read case study</span>
+                    <span class="material-symbols-outlined text-sm" aria-hidden="true">arrow_forward</span>
+                  </a>
+                }
                 @if (project()?.githubUrl) {
                   <a [href]="project()?.githubUrl"
                      target="_blank"

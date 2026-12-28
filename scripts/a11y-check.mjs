@@ -14,6 +14,8 @@ const AXE_TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-
 const WIDTHS = [1280, 390];
 const THEMES = ['light', 'dark'];
 const LOAD_TIMEOUT_MS = 15000;
+// The home page is checked in every interactive state; the other pages have none of their own.
+const OTHER_PAGES = ['projects/capataz', 'projects/fintrack', 'does-not-exist'];
 
 const MIME = {
   '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json',
@@ -44,9 +46,12 @@ function findChrome() {
 
 function serve() {
   const server = http.createServer((req, res) => {
+    // Same rules as Vercel: a folder serves its index.html, an unknown address the "not found" page.
     let file = path.join(ROOT, decodeURIComponent(req.url.split('?')[0]));
-    if (!file.startsWith(ROOT) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) {
-      file = path.join(ROOT, 'index.csr.html');
+    if (file.startsWith(ROOT) && fs.existsSync(file) && fs.statSync(file).isDirectory()) file = path.join(file, 'index.html');
+    if (!file.startsWith(ROOT) || !fs.existsSync(file)) {
+      file = path.join(ROOT, 'not-found/index.html');
+      res.statusCode = 404;
     }
     res.setHeader('content-type', MIME[path.extname(file)] || 'application/octet-stream');
     fs.createReadStream(file).pipe(res);
@@ -67,7 +72,7 @@ async function connect(chromePort) {
 }
 
 async function main() {
-  if (!fs.existsSync(path.join(ROOT, 'index.csr.html'))) {
+  if (!fs.existsSync(path.join(ROOT, 'index.html'))) {
     return fail('build not found. Run `npm run build` first.');
   }
   const chromePath = findChrome();
@@ -152,22 +157,31 @@ async function main() {
 
     await send('Page.enable');
     await send('Fetch.enable', { patterns: [{ urlPattern: '*/api/chat', requestStage: 'Request' }] });
+    const openPage = async (page, theme) => {
+      await send('Page.navigate', { url: siteUrl + page });
+      const start = Date.now();
+      while (!(await evaluate(`!!document.querySelector('app-chat-bot button[aria-controls="chat-panel"]')`))) {
+        if (Date.now() - start > LOAD_TIMEOUT_MS) throw new Error(`page did not load within ${LOAD_TIMEOUT_MS / 1000}s`);
+        await wait(250);
+      }
+      await evaluate(axeSource);
+      await evaluate(`document.documentElement.classList.toggle('dark', ${theme === 'dark'}); true`);
+      await evaluate(`(async () => { for (let y = 0; y < document.body.scrollHeight; y += 500) { window.scrollTo(0, y); await new Promise((r) => setTimeout(r, 120)); } window.scrollTo(0, 0); return true; })()`);
+      await wait(1500);
+    };
     const failures = [];
     let checked = 0;
+    const check = async (label) => {
+      const violations = await runAxe();
+      checked++;
+      if (violations.length) failures.push({ label, violations });
+      console.log(`${violations.length ? 'FAIL' : 'ok  '} ${label}`);
+    };
 
     for (const width of WIDTHS) {
       for (const theme of THEMES) {
         await send('Emulation.setDeviceMetricsOverride', { width, height: 900, deviceScaleFactor: 1, mobile: width < 500 });
-        await send('Page.navigate', { url: siteUrl });
-        const start = Date.now();
-        while (!(await evaluate(`!!document.querySelector('app-chat-bot button[aria-controls="chat-panel"]')`))) {
-          if (Date.now() - start > LOAD_TIMEOUT_MS) throw new Error(`page did not load within ${LOAD_TIMEOUT_MS / 1000}s`);
-          await wait(250);
-        }
-        await evaluate(axeSource);
-        await evaluate(`document.documentElement.classList.toggle('dark', ${theme === 'dark'}); true`);
-        await evaluate(`(async () => { for (let y = 0; y < document.body.scrollHeight; y += 500) { window.scrollTo(0, y); await new Promise((r) => setTimeout(r, 120)); } window.scrollTo(0, 0); return true; })()`);
-        await wait(1500);
+        await openPage('', theme);
 
         const states = [
           ['page scrolled', async () => {}],
@@ -191,11 +205,11 @@ async function main() {
         ];
         for (const [name, setup] of states) {
           await setup();
-          const violations = await runAxe();
-          checked++;
-          const label = `${width}px ${theme} / ${name}`;
-          if (violations.length) failures.push({ label, violations });
-          console.log(`${violations.length ? 'FAIL' : 'ok  '} ${label}`);
+          await check(`${width}px ${theme} / ${name}`);
+        }
+        for (const page of OTHER_PAGES) {
+          await openPage(page, theme);
+          await check(`${width}px ${theme} / page: ${page}`);
         }
       }
     }
