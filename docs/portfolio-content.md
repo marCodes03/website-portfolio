@@ -14,12 +14,12 @@ Software Engineer at Eclectus Technologies, building full-stack .NET backend arc
 
 ## 1. Work Experience
 
-Headline numbers in the role bullets below (10,000+, 100+, 50%, 80%) are emphasised on the page.
+Headline numbers in the role bullets below (10,000+, 50%, 80%) are emphasised on the page.
 
 ### Software Engineer — Eclectus Technologies Inc.
 Taguig City, PH · May 2025 – Present
 - Work full-stack on a production agricultural IoT platform, covering backend services, Angular front-end dashboards, and device management.
-- Integrated the platform with ThingsBoard, connecting and monitoring 100+ IoT devices for real-time telemetry.
+- Integrated the platform with ThingsBoard.
 - Coordinate with cross-functional teams using Azure DevOps for sprint planning and release workflows.
 
 ### Junior Software Engineer — Eclectus Technologies Inc.
@@ -65,11 +65,11 @@ VestiCare is an Android app for an insurance company to track, manage, and incen
 ## 3. Projects
 
 ### Smart Farming App — IoT / Agri-Tech
-IoT application to monitor and manage smart farming parameters (soil moisture, temperature, automated irrigation), integrated with the ThingsBoard platform for data visualization.
+IoT application to monitor soil moisture and temperature, integrated with the ThingsBoard IoT platform for data visualization.
 - **Skills:** ThingsBoard, .NET Core, Angular, IoT, MQTT, SQL Server, Git
 - Configured ThingsBoard telemetry dashboards for soil moisture and ambient temperature trends.
 - Developed backend telemetry ingestion APIs in .NET Core with dynamic database logs.
-- Built interactive Angular widget dashboards visualizing crop sensor parameters in real time.
+- Built interactive Angular widget dashboards visualizing crop sensor data.
 - Assisted with hardware sensor integration, rule-engine configuration, and local server deployment.
 
 ### Capataz Web Application — Web Application
@@ -89,12 +89,12 @@ Mobile app for on-site construction workers to report attendance, log project pr
 - Maintained 60 FPS navigation using Capacitor and Ionic.
 
 ### FinTrack — Full-Stack / Fintech
-Full-stack budgeting app focused on planning spending ahead rather than just logging it after the fact. Built with Angular 22 (standalone components and Signals) and an Express/Prisma/PostgreSQL API, with JWT-based auth, bcrypt password hashing, rate limiting, and email verification. Live demo: <https://fintrack-marcodes.vercel.app/> · Source: <https://github.com/marCodes03/fintrack-web>
+Full-stack budgeting app focused on planning spending ahead rather than just logging it after the fact. Built with Angular 22 (standalone components and Signals) and an Express/Prisma/PostgreSQL API, with JWT-based auth, bcrypt password hashing, rate limiting on the sign-in, code and password endpoints, and email verification. Live demo: <https://fintrack-marcodes.vercel.app/> · Source: <https://github.com/marCodes03/fintrack-web>
 - **Skills:** Angular 22, Signals, Tailwind CSS 4, Node.js, Express 5, Prisma, PostgreSQL, JWT Auth
-- Built a plan-first budgeting app: a unified transaction ledger (income, expenses, transfers, savings) plus budget plans and percentage-based savings goals, summarized on a net-worth and goal-progress dashboard.
+- Built a plan-first budgeting app: a unified transaction ledger (income, expenses, transfers, savings) plus budget plans, percentage-based budget goals and a monthly savings target, summarized on a net-worth and goal-progress dashboard.
 - Developed the frontend with Angular 22 standalone components and Signals, and the API with Express 5, Prisma, and PostgreSQL.
 - Went back and fixed the auth model after shipping a working version with client-trusted user IDs, and documented the whole decision and hardening history rather than silently patching it.
-- Hardened the backend in stages: bcrypt password hashing, JWT sessions in httpOnly cookies, CSRF protection, per-IP rate limiting, an explicit CORS allowlist, and email verification.
+- Hardened the backend in stages: bcrypt password hashing, JWT sessions in httpOnly cookies, CSRF protection, per-IP rate limiting on the sign-in, code and password endpoints, an explicit CORS allowlist, and email verification.
 - Deployed the stack across Vercel (frontend), Render (API), and Supabase (Postgres).
 
 ### Eyeko App — Mobile / Computer Vision

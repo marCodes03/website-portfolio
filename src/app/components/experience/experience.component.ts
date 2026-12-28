@@ -11,7 +11,7 @@ interface Job {
   icon?: string;
 }
 
-const METRIC = /(10,000\+|100\+|50%|80%)/;
+const METRIC = /(10,000\+|50%|80%)/;
 
 @Component({
   selector: 'app-experience',
@@ -78,7 +78,7 @@ const METRIC = /(10,000\+|100\+|50%|80%)/;
   `
 })
 export class ExperienceComponent {
-  /** Splits a bullet so the headline numbers (users, devices, speed-up, coverage) can be emphasised. */
+  /** Splits a bullet so the headline numbers (users, speed-up, coverage) can be emphasised. */
   segments(text: string): { text: string; metric: boolean }[] {
     return text.split(METRIC).filter(Boolean).map(part => ({ text: part, metric: METRIC.test(part) }));
   }
@@ -112,7 +112,7 @@ export class ExperienceComponent {
       icon: 'work',
       achievements: [
         'Work full-stack on a production agricultural IoT platform, covering backend services, Angular front-end dashboards, and device management.',
-        'Integrated the platform with ThingsBoard, connecting and monitoring 100+ IoT devices for real-time telemetry.',
+        'Integrated the platform with ThingsBoard.',
         'Coordinate with cross-functional teams using Azure DevOps for sprint planning and release workflows.'
       ]
     },
