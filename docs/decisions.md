@@ -2,6 +2,12 @@
 
 This file records non-trivial decisions made while working on this project with Claude, so future sessions (human or AI) know *why* something was built a certain way, not just *what* was built. Newest entries at the top.
 
+## 2026-12-28 - Smart Farming and FinTrack claims corrected (CHG-0040)
+
+**What:** Several lines about Smart Farming and FinTrack were narrowed. Spec: [CHG-0040](specs/changes/0040-correct-smart-farming-and-fintrack-claims.md).
+
+**Why:** The owner checked both projects and kept only what he can confirm. Lines were shortened, and nothing new was claimed.
+
 ## 2026-12-28 - Sections fade in without moving (CHG-0039)
 
 **What:** The 40px slide on scroll is gone; sections only fade in. Spec: [CHG-0039](specs/changes/0039-sections-do-not-move-when-they-appear.md).

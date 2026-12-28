@@ -123,13 +123,13 @@ export class PortfolioComponent {
     {
       title: 'Smart Farming App',
       category: 'IOT / AGRI-TECH',
-      description: 'An IoT-based application developed to monitor and manage smart farming parameters such as soil moisture, temperature, and automated irrigation. Integrated with ThingsBoard IoT platform for data visualization.',
+      description: 'An IoT-based application developed to monitor soil moisture and temperature. Integrated with the ThingsBoard IoT platform for data visualization.',
       imageUrl: 'assets/image/project-smart-farming-app.webp',
       skills: ['ThingsBoard', '.NET Core', 'Angular', 'IoT', 'MQTT', 'SQL Server', 'Git'],
       contributions: [
         'Configured ThingsBoard IoT telemetry dashboards to track soil moisture and ambient temperature trends.',
         'Developed backend telemetry ingestion APIs using .NET Core and dynamic database logs.',
-        'Built interactive widget dashboards in Angular to visualize crop sensor parameters in real-time.',
+        'Built interactive widget dashboards in Angular to visualize crop sensor data.',
         'Assisted in hardware sensor integration, rule-engine configuration, and local server deployment.'
       ]
     },
@@ -164,17 +164,17 @@ export class PortfolioComponent {
     {
       title: 'FinTrack',
       category: 'FULL-STACK / FINTECH',
-      description: 'A full-stack budgeting app focused on planning spending ahead rather than just logging it after the fact. Built with Angular 22 (standalone components + Signals) and an Express/Prisma/PostgreSQL API, with JWT-based auth, bcrypt password hashing, rate limiting, and email verification.',
+      description: 'A full-stack budgeting app focused on planning spending ahead rather than just logging it after the fact. Built with Angular 22 (standalone components + Signals) and an Express/Prisma/PostgreSQL API, with JWT-based auth, bcrypt password hashing, rate limiting on the sign-in, code and password endpoints, and email verification.',
       link: 'https://fintrack-marcodes.vercel.app/',
       githubUrl: 'https://github.com/marCodes03/fintrack-web',
       imageUrl: 'assets/image/project-fintrack-dashboard.webp',
       modalImageUrl: 'assets/image/project-fintrack-budget-plans.webp',
       skills: ['Angular 22', 'Signals', 'Tailwind CSS 4', 'Node.js', 'Express 5', 'Prisma', 'PostgreSQL', 'JWT Auth'],
       contributions: [
-        'Built a plan-first budgeting app: a unified transaction ledger (income, expenses, transfers, savings) plus budget plans and percentage-based savings goals, summarized on a net-worth and goal-progress dashboard.',
+        'Built a plan-first budgeting app: a unified transaction ledger (income, expenses, transfers, savings) plus budget plans, percentage-based budget goals and a monthly savings target, summarized on a net-worth and goal-progress dashboard.',
         'Developed the frontend with Angular 22 standalone components and Signals, and the API with Express 5, Prisma, and PostgreSQL.',
         'Went back and fixed the auth model after shipping a working version with client-trusted user IDs, and documented the whole decision and hardening history rather than silently patching it.',
-        'Hardened the backend in stages: bcrypt password hashing, JWT sessions in httpOnly cookies, CSRF protection, per-IP rate limiting, an explicit CORS allowlist, and email verification.',
+        'Hardened the backend in stages: bcrypt password hashing, JWT sessions in httpOnly cookies, CSRF protection, per-IP rate limiting on the sign-in, code and password endpoints, an explicit CORS allowlist, and email verification.',
         'Deployed the stack across Vercel (frontend), Render (API), and Supabase (Postgres).'
       ]
     },
