@@ -8,6 +8,16 @@
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#272635">
+  <!-- Runs before anything is painted, so dark-mode visitors never see a light flash (CHG-0036).
+       ThemeToggleComponent reads the result from the page; keep the "theme" key in sync with it. -->
+  <script>
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem('theme'); } catch (e) { /* storage blocked: use the system setting */ }
+      var dark = saved === 'dark' || (!saved && matchMedia('(prefers-color-scheme: dark)').matches);
+      document.documentElement.classList.toggle('dark', dark);
+    })();
+  </script>
   <link rel="icon" type="image/png" sizes="512x512" href="app-icon.png">
   <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">

@@ -563,14 +563,6 @@
   stroke-dashoffset: var(--dashoffset) !important;
 }
 
-/* ============================================================
-   Reviews Component — Testimonial Cards
-   ============================================================ */
-
-/* Ensure seamless support for dark mode surface opacity transitions */
-#reviews .border {
-  transition: border-color 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease;
-}
 /* Respect users who ask the OS for less motion: stop looping/auto animations
    and smooth scrolling. Spatial transitions (transform, size) become instant;
    colour, border, opacity and shadow keep a short 150ms fade so hover, focus

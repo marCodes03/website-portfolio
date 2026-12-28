@@ -124,7 +124,7 @@ export class PortfolioComponent {
       title: 'Smart Farming App',
       category: 'IOT / AGRI-TECH',
       description: 'An IoT-based application developed to monitor and manage smart farming parameters such as soil moisture, temperature, and automated irrigation. Integrated with ThingsBoard IoT platform for data visualization.',
-      imageUrl: 'assets/image/project-smart-farming-app.png',
+      imageUrl: 'assets/image/project-smart-farming-app.webp',
       skills: ['ThingsBoard', '.NET Core', 'Angular', 'IoT', 'MQTT', 'SQL Server', 'Git'],
       contributions: [
         'Configured ThingsBoard IoT telemetry dashboards to track soil moisture and ambient temperature trends.',
@@ -138,7 +138,7 @@ export class PortfolioComponent {
       category: 'WEB APPLICATION',
       description: 'An enterprise construction management and operations web platform that streamlines project tracking, staff management, and workflows. Built backend and frontend systems using Angular, C#, and SQL.',
       link: 'https://capataz.ph/',
-      imageUrl: 'assets/image/project-capataz-web-app.png',
+      imageUrl: 'assets/image/project-capataz-web-app.webp',
       skills: ['Angular', 'C#', 'SQL Server', 'ASP.NET Core', 'TypeScript', 'RESTful API'],
       contributions: [
         'Designed and implemented the core project progress tracking dashboards and employee workspace modules.',
@@ -152,7 +152,7 @@ export class PortfolioComponent {
       category: 'MOBILE APPLICATION',
       description: 'An enterprise mobile application designed for on-site construction workers to report attendance, log project progress, and track resources in real-time.',
       link: 'https://capataz.ph/',
-      imageUrl: 'assets/image/project-capataz-mobile-app.jpg',
+      imageUrl: 'assets/image/project-capataz-mobile-app.webp',
       skills: ['Ionic', 'Angular', 'ASP.NET Core', 'TypeScript', 'C#', 'GPS API'],
       contributions: [
         'Developed offline synchronization modules, allowing construction logs to cache local drafts and sync automatically when internet becomes available.',
@@ -167,8 +167,8 @@ export class PortfolioComponent {
       description: 'A full-stack budgeting app focused on planning spending ahead rather than just logging it after the fact. Built with Angular 22 (standalone components + Signals) and an Express/Prisma/PostgreSQL API, with JWT-based auth, bcrypt password hashing, rate limiting, and email verification.',
       link: 'https://fintrack-marcodes.vercel.app/',
       githubUrl: 'https://github.com/marCodes03/fintrack-web',
-      imageUrl: 'assets/image/project-fintrack-dashboard.png',
-      modalImageUrl: 'assets/image/project-fintrack-budget-plans.png',
+      imageUrl: 'assets/image/project-fintrack-dashboard.webp',
+      modalImageUrl: 'assets/image/project-fintrack-budget-plans.webp',
       skills: ['Angular 22', 'Signals', 'Tailwind CSS 4', 'Node.js', 'Express 5', 'Prisma', 'PostgreSQL', 'JWT Auth'],
       contributions: [
         'Built a plan-first budgeting app: a unified transaction ledger (income, expenses, transfers, savings) plus budget plans and percentage-based savings goals, summarized on a net-worth and goal-progress dashboard.',
@@ -182,8 +182,8 @@ export class PortfolioComponent {
       title: 'Eyeko App',
       category: 'MOBILE / COMPUTER VISION',
       description: 'An Android application built in Java utilizing text recognition, object recognition, and currency recognition computer vision concepts. Integrated with Firebase database.',
-      imageUrl: 'assets/image/project-eyeko-app.jpg',
-      modalImageUrl: 'assets/image/project-eyeko-app.jpg',
+      imageUrl: 'assets/image/project-eyeko-app.webp',
+      modalImageUrl: 'assets/image/project-eyeko-app.webp',
       skills: ['Java', 'Android SDK', 'Computer Vision', 'Firebase', 'ML Kit', 'TensorFlow Lite'],
       contributions: [
         'Developed real-time optical text recognition modules using Google ML Kit to extract book and product label contents.',
@@ -196,7 +196,7 @@ export class PortfolioComponent {
       title: 'VestiCare App',
       category: 'MOBILE / FINTECH / HEALTHCARE',
       description: 'An Android application for an insurance company to track, manage, and incentivize mental health insurance plans. Presented in the 11th IT Skills Olympics.',
-      imageUrl: 'assets/image/project-vesticate-stepup-logo.png',
+      imageUrl: 'assets/image/project-vesticate-stepup-logo.webp',
       skills: ['Java', 'Android SDK', 'Firebase', 'UI UX Design', 'RESTful API'],
       contributions: [
         'Designed mental wellness tracking UI layouts with an accessibility-first color scheme.',
@@ -209,7 +209,7 @@ export class PortfolioComponent {
       title: 'Student Cafeteria Management System',
       category: 'WEB / DATABASE',
       description: 'A cashless credit-based student cafeteria system designed to connect students and store owners through a cashless transaction terminal for campus food purchases.',
-      imageUrl: 'assets/image/project-student-cafeteria-system.png',
+      imageUrl: 'assets/image/project-student-cafeteria-system.webp',
       skills: ['C#', 'SQL Server', 'Windows Forms', 'QR Scan', 'POS'],
       contributions: [
         'Coded QR scanning libraries for secure student profile identification at cashless POS checkout terminals.',

@@ -254,9 +254,9 @@ export class CertificatesComponent {
       year: '2023',
       subtitle: 'Taguig City University',
       description: 'Graduated Bachelor of Science in Computer Science Cum Laude and served as the batch Valedictorian, delivering the valedictory address and representing academic distinction.',
-      imageUrl: 'assets/image/activities/activities-awards-cumlaude.jpg',
+      imageUrl: 'assets/image/activities/activities-awards-cumlaude.webp',
       images: [
-        'assets/image/activities/activities-awards-cumlaude.jpg'
+        'assets/image/activities/activities-awards-cumlaude.webp'
       ],
       icon: 'school',
       colSpan: 8
@@ -267,9 +267,9 @@ export class CertificatesComponent {
       year: '2022 - 2023',
       subtitle: 'ICT-SF, 2022 - 2023',
       description: 'Elected as the Student Director of the Information Technology Student Federation, representing student interests, supporting federation initiatives, and contributing to College of Information and Communications Technology student development programs. Organized events such as systems fair, tech and seminars, outreach programs, and other school activities.',
-      imageUrl: 'assets/image/activities/activities-tech-and-seminars.jpg',
+      imageUrl: 'assets/image/activities/activities-tech-and-seminars.webp',
       images: [
-        'assets/image/activities/activities-tech-and-seminars.jpg'
+        'assets/image/activities/activities-tech-and-seminars.webp'
       ],
       icon: 'groups',
       colSpan: 4
@@ -280,11 +280,11 @@ export class CertificatesComponent {
       year: '2023',
       subtitle: '1st IRCMSW 2023',
       description: 'Awarded Best Research Paper and received Certificate of International Presentation at the 1st International Research Conference on Management, Science, and Technology.',
-      imageUrl: 'assets/image/awards/awards-best-paper.jpg',
+      imageUrl: 'assets/image/awards/awards-best-paper.webp',
       images: [
-        'assets/image/awards/awards-best-paper.jpg',
-        'assets/image/awards/awards-best-paper-presentation.jpg',
-        'assets/image/awards/awards-best-paper-slide.jpg'
+        'assets/image/awards/awards-best-paper.webp',
+        'assets/image/awards/awards-best-paper-presentation.webp',
+        'assets/image/awards/awards-best-paper-slide.webp'
       ],
       icon: 'history_edu',
       colSpan: 4
@@ -295,10 +295,10 @@ export class CertificatesComponent {
       year: '2023',
       subtitle: 'CICT Systems Fair 2023',
       description: 'Presented the Eyeko computer vision mobile application and won 3rd place in Best System Presentation for outstanding interface design, computer vision integration, and execution.',
-      imageUrl: 'assets/image/project-eyeko-app.jpg',
+      imageUrl: 'assets/image/project-eyeko-app.webp',
       images: [
-        'assets/image/project-eyeko-app.jpg',
-        'assets/image/project-eyeko-app-display.jpg'
+        'assets/image/project-eyeko-app.webp',
+        'assets/image/project-eyeko-app-display.webp'
       ],
       icon: 'architecture',
       colSpan: 4
@@ -309,9 +309,9 @@ export class CertificatesComponent {
       year: '2019',
       subtitle: 'Gerry Roxas Foundation',
       description: 'Honored with the prestigious Gerry Roxas Leadership Award, recognizing outstanding student leadership, academic integrity, and civic service.',
-      imageUrl: 'assets/image/activities/activities-gerry-roxas.jpg',
+      imageUrl: 'assets/image/activities/activities-gerry-roxas.webp',
       images: [
-        'assets/image/activities/activities-gerry-roxas.jpg'
+        'assets/image/activities/activities-gerry-roxas.webp'
       ],
       icon: 'award_star',
       colSpan: 4
@@ -322,9 +322,9 @@ export class CertificatesComponent {
       year: '2022',
       subtitle: '11th IT Skills Olympics',
       description: 'Won Runner-up (2nd Place) in Android Development (Microfinance Category) for designing and programming VestiCare, an innovative mobile health insurance tracking system.',
-      imageUrl: 'assets/image/awards/awards-it-olympics.jpg',
+      imageUrl: 'assets/image/awards/awards-it-olympics.webp',
       images: [
-        'assets/image/awards/awards-it-olympics.jpg'
+        'assets/image/awards/awards-it-olympics.webp'
       ],
       icon: 'workspace_premium',
       colSpan: 12

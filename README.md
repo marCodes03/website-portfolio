@@ -92,9 +92,6 @@ project settings — the local `.env` file is not deployed.
 ```
 src/app/components/   Angular standalone components, one per page section
 public/assets/files/   Resume PDF, referenced directly by the Hero component's download link
-src/app/assets/image/  NOTE: not wired into angular.json's assets config, so it is not actually
-                       served at runtime - it's a leftover duplicate of public/assets/image/.
-                       See docs/decisions.md for details.
 public/                Static assets actually served at the site root (robots.txt, sitemap.xml,
                        favicon, and the images referenced via "assets/..." paths)
 api/                  Vercel serverless functions (chat, contact form)

@@ -38,3 +38,5 @@ The first CSS file is 84 kB raw (Tailwind output) and the framework chunk is 262
 ## Change log
 - 2026-11-18: baseline written from code.
 - 2026-11-18: warning threshold raised from 500 kB to 560 kB (decision, not a requirement change).
+- 2026-12-27: amended by [CHG-0035](../changes/0035-image-weight-and-leftovers.md): on-page photos and screenshots are WebP and at most 200 KB each.
+- 2026-12-27: amended by [CHG-0036](../changes/0036-theme-before-first-paint.md): critical CSS is no longer inlined; the stylesheet loads before the first paint.

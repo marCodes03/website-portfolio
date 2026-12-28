@@ -107,42 +107,42 @@ export class OffScreenActivitiesComponent {
       period: '2018 - PRESENT',
       description: 'I spend long hours designing interfaces, fixing bugs, trying new stacks, and turning ideas into working systems. That habit became the bridge between school projects, freelance work, and professional software development.',
       quote: 'Most of my best ideas start while building',
-      imageUrl: 'assets/image/coding_workspace.png'
+      imageUrl: 'assets/image/coding_workspace.webp'
     },
     {
       title: 'Student Leadership',
       period: '2018 - 2023',
       description: 'Leadership became one of the strongest parts of my college journey. I handled officer roles as ITS President, ICT-SF Student Director, and Lyceum of Alabang InComTech Council President, learning how to guide teams and run student federations.',
       quote: 'Leadership taught me how to serve and organize at the same time',
-      imageUrl: 'assets/image/activities/activities-student-leadership.jpg'
+      imageUrl: 'assets/image/activities/activities-student-leadership.webp'
     },
     {
       title: 'Gerry Roxas Foundation',
       period: '2019 - PRESENT',
       description: 'Active member of the Gerry Roxas Student Leaders network. Attended leadership workshops, community service camps, and the Bayanihan Awardees Camp to collaborate on youth civic initiatives.',
       quote: 'Serving the community starts with building leadership character',
-      imageUrl: 'assets/image/activities/activities-gerry-roxas.jpg'
+      imageUrl: 'assets/image/activities/activities-gerry-roxas.webp'
     },
     {
       title: 'Tech & Seminars',
       period: '2018 - PRESENT',
       description: 'Constantly attending advanced technology webinars and seminars. Gained insights into Wearable Tech, Machine Learning Optimization, Big Data, and Cyber Security to stay ahead of tech trends.',
       quote: 'Learning is an endless journey that expands beyond daily coding',
-      imageUrl: 'assets/image/activities/activities-tech-and-seminars.jpg'
+      imageUrl: 'assets/image/activities/activities-tech-and-seminars.webp'
     },
     {
       title: 'Hardware & Servicing',
       period: '2019',
       description: 'Earned the Computer System Servicing National Certificate II (CSS NC II). Developed competencies in PC assembly, network configuration, server setup, and hardware diagnostics.',
       quote: 'Understanding software starts with mastering the physical machine',
-      imageUrl: 'assets/image/hardware_servicing.png'
+      imageUrl: 'assets/image/hardware_servicing.webp'
     },
     {
       title: 'Arts & Commission Work',
       period: '2016 - PRESENT',
       description: 'Active in fine arts, specializing in watercolor painting, charcoal and graphite sketching, and colored pencils. Successfully delivered commissioned artworks since 2016, blending creative visualization with tech designs.',
       quote: 'Traditional art keeps my eyes sharp and my design thinking grounded',
-      imageUrl: 'assets/image/activities/activities-arts.jpg'
+      imageUrl: 'assets/image/activities/activities-arts.webp'
     }
   ];
 

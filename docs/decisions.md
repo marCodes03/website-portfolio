@@ -2,6 +2,15 @@
 
 This file records non-trivial decisions made while working on this project with Claude, so future sessions (human or AI) know *why* something was built a certain way, not just *what* was built. Newest entries at the top.
 
+## 2026-12-27 - Smaller images, leftovers and the theme flash (CHG-0035, CHG-0036)
+
+**What:** On-page images are WebP, unused files are gone, and the theme is set before the first paint. Specs: [CHG-0035](specs/changes/0035-image-weight-and-leftovers.md), [CHG-0036](specs/changes/0036-theme-before-first-paint.md).
+
+**Choices:**
+- The owner approved deleting every leftover, including the unmounted Reviews section, which held placeholder quotes.
+- Critical CSS inlining is off. Angular only inlines styles that match the prerendered light page, so the dark styles arrived after the first paint and the flash stayed. The cost is one 13 KB request before the first paint, and the page itself is about 9 KB smaller (both compressed).
+- The inline script and the toggle share the `theme` key. A test runs the script from the real `index.html`, so they cannot drift apart unnoticed.
+
 ## 2026-12-27 - Chat memory and model (CHG-0031)
 
 **What:** Each question is sent with up to 6 earlier messages, and the model is `gemini-3.5-flash-lite`. Spec: [CHG-0031](specs/changes/0031-chat-memory-and-model.md).

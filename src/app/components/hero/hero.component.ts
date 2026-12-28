@@ -64,7 +64,7 @@ import { NgOptimizedImage } from '@angular/common';
 export class HeroComponent implements OnDestroy {
   private readonly chat = inject(ChatBotService);
 
-  readonly profileImageUrl = 'assets/image/marco-amira-hero-w-bg.png';
+  readonly profileImageUrl = 'assets/image/marco-amira-hero-w-bg.webp';
 
   readonly words = [
     'Software Engineer',

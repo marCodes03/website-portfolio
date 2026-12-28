@@ -38,3 +38,4 @@ Server-rendered HTML is light; dark is applied after hydration, so a dark-theme 
 ## Change log
 - 2026-11-18: baseline written from code.
 - 2026-11-19: amended by [CHG-0013](../changes/0013-layout-rhythm.md) (layout rhythm).
+- 2026-12-27: amended by [CHG-0036](../changes/0036-theme-before-first-paint.md): the theme is set before the first paint and storage errors are handled. The two known gaps above are closed.
