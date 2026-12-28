@@ -9,7 +9,7 @@ This file records non-trivial decisions made while working on this project with 
 **Choices, all confirmed by the owner:**
 - The 11th IT Skills Olympics was in 2022, and the result is "1st Runner-up (2nd Place)", the wording on the award screen.
 - VestiCare has two versions: version 1 as Assistant Programmer (3rd place, Philam-Lifehackers 2020) and version 2 as Main Developer (IT Skills Olympics 2022). They stay in one experience entry, because it is one product.
-- The Best Research Paper was for Eyeko.
+- The Best Research Paper was for Eyeko. The conference name follows the award slides ("Multidisciplinary Studies for Scientific Writing"); the site had "Management, Science, and Technology".
 - The Student Cafeteria System's Systems Fair showing moved to the 2023 Eyeko milestone, because its old milestone is now dated 2022.
 
 **Also fixed to match the content file:** "3rd Place Best System" said 2022 in the award strip (now 2023), and the content file counted 6 featured projects (now 7). A test compares the award years so they cannot drift again.

@@ -291,7 +291,7 @@ export class CertificatesComponent {
       category: 'Research',
       year: '2023',
       subtitle: '1st IRCMSW 2023',
-      description: 'Awarded Best Research Paper for Eyeko and received Certificate of International Presentation at the 1st International Research Conference on Management, Science, and Technology.',
+      description: 'Awarded Best Research Paper for Eyeko and received Certificate of International Presentation at the 1st International Research Conference on Multidisciplinary Studies for Scientific Writing.',
       imageUrl: 'assets/image/awards/awards-best-paper.webp',
       images: [
         'assets/image/awards/awards-best-paper.webp',

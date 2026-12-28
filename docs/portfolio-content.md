@@ -263,7 +263,7 @@ There is no separate Contact section. The last section, "Get in touch", offers f
 | Title | Year | Issuer / Event | Category | Details |
 |---|---|---|---|---|
 | Cum Laude & Valedictorian | 2023 | Taguig City University | Academic Honor | Graduated BS Computer Science Cum Laude; batch Valedictorian, delivered the valedictory address. |
-| Best Research Paper | 2023 | 1st IRCMSW 2023 | Research | Best Research Paper, for Eyeko, and Certificate of International Presentation at the 1st International Research Conference on Management, Science, and Technology. |
+| Best Research Paper | 2023 | 1st IRCMSW 2023 | Research | Best Research Paper, for Eyeko, and Certificate of International Presentation at the 1st International Research Conference on Multidisciplinary Studies for Scientific Writing. |
 | 3rd Place Best System | 2023 | CICT Systems Fair 2023 | Systems Fair | Eyeko computer vision app; recognized for interface design, computer vision integration, and execution. |
 | 1st Runner-up (2nd Place) Android Dev (Microfinance) | 2022 | 11th IT Skills Olympics | Competition | Main Developer of VestiCare version 2, a mobile health insurance tracking system. |
 | 3rd Place, Philam-Lifehackers | 2020 | Philam-Lifehackers 2020 | Competition | Technology Category. Assistant Programmer of VestiCare version 1, named Step Up. |

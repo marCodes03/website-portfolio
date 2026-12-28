@@ -23,6 +23,7 @@ Employers may compare the site with the CV. The award year, VestiCare role and 5
 - **R8.** "Web Design & Layouts" is 80% Advanced everywhere (the content file lists both 80% and 100%).
 - **R9.** The downloadable CV states the same facts. The owner supplies the updated file.
 - **R10.** The Best Research Paper award (1st IRCMSW 2023) is stated as being for Eyeko, in the content file and Certificates. The owner confirmed this.
+- **R11.** The 1st IRCMSW 2023 is the "1st International Research Conference on Multidisciplinary Studies for Scientific Writing", as printed on the award slides.
 
 ## Acceptance criteria
 - [ ] AC1. Searching the site, content file and CV finds no IT Skills Olympics entry dated 2023.
@@ -51,3 +52,4 @@ Rewriting other CV or site copy.
 - 2026-12-27: owner answers added (award year 2022, version 1 screenshot, 80% level).
 - 2026-12-27: R10 added after the owner confirmed the paper was about Eyeko.
 - 2026-12-27: approved. R1 to R8 and R10 implemented; R9 is waiting for the CV.
+- 2026-12-28: R11 added and implemented after the owner confirmed the conference name.
