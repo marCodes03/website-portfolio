@@ -89,10 +89,12 @@ Behavioural specifications for the portfolio site. A spec says **what the site m
 | [0031](changes/0031-chat-memory-and-model.md) | Chatbot remembers the conversation and uses a current model | implemented |
 | [0032](changes/0032-correct-conflicting-facts.md) | Correct facts that conflict between the site and the CV | approved (site done, waiting for the updated CV) |
 | [0033](changes/0033-core-skills-group.md) | Tech Stack leads with eight core skills | implemented |
+| [0034](changes/0034-case-study-pages.md) | Case study pages for Capataz and FinTrack | implemented |
 | [0035](changes/0035-image-weight-and-leftovers.md) | Smaller images and removal of unused files | implemented |
 | [0036](changes/0036-theme-before-first-paint.md) | Apply the saved theme before the page first displays | implemented |
 | [0037](changes/0037-contact-api-crash-on-vercel.md) | Fix the contact form API crash on Vercel | implemented |
 | [0038](changes/0038-contact-email-via-resend.md) | Send contact form messages through Resend instead of Gmail | implemented |
 | [0039](changes/0039-sections-do-not-move-when-they-appear.md) | Sections do not move under the pointer when they appear | implemented |
+| [0040](changes/0040-correct-smart-farming-and-fintrack-claims.md) | Correct the Smart Farming and FinTrack claims | implemented |
 
-The next number is **0040**: 0027 and 0034 are taken by specs that are not committed yet. New drafts need your approval before any code is written.
+The next number is **0041**: 0027 is taken by a spec that is not committed yet. New drafts need your approval before any code is written.

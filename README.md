@@ -74,7 +74,7 @@ npm test
 ```
 Runs unit tests with Vitest.
 
-Accessibility: after `npm run build`, run `npm run test:a11y` to check the build with axe-core in headless Chrome (1280px and 390px, light and dark, chat and modals open, form errors shown). Set `CHROME_PATH` if Chrome is not in a standard location.
+Accessibility: after `npm run build`, run `npm run test:a11y` to check every page of the build with axe-core in headless Chrome (1280px and 390px, light and dark, chat and modals open, form errors shown). Set `CHROME_PATH` if Chrome is not in a standard location.
 
 `npm run test:api-load` checks that the Node.js functions in `api/` load the way Vercel loads them. Run it after changing imports there.
 

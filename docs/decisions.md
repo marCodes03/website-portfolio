@@ -2,6 +2,23 @@
 
 This file records non-trivial decisions made while working on this project with Claude, so future sessions (human or AI) know *why* something was built a certain way, not just *what* was built. Newest entries at the top.
 
+## 2026-12-28 - Case study pages (CHG-0034)
+
+**What:** Capataz and FinTrack have their own pages, and unknown addresses show "Page not found". Spec: [CHG-0034](specs/changes/0034-case-study-pages.md).
+
+**Choices:**
+- Links between pages are ordinary links, not router links. Every page is a ready-made file, and the header, fade and hash links keep working as before. The cost is that an open chat starts again.
+- The home page became its own chunk, so a case study does not download the whole home page. Before that, the first download was 3.8 kB over the 560 kB limit.
+- `vercel.json` was needed because Vercel answered every unknown address with the home page and status 200.
+- A test compares each page with section 3b of the content file, word for word.
+- FinTrack is still being developed. Its numbers and images are from 28 December 2026 and need checking after each release.
+
+## 2026-12-28 - Smart Farming and FinTrack claims corrected (CHG-0040)
+
+**What:** Several lines about Smart Farming and FinTrack were narrowed. Spec: [CHG-0040](specs/changes/0040-correct-smart-farming-and-fintrack-claims.md).
+
+**Why:** The owner checked both projects and kept only what he can confirm. Lines were shortened, and nothing new was claimed.
+
 ## 2026-12-28 - Sections fade in without moving (CHG-0039)
 
 **What:** The 40px slide on scroll is gone; sections only fade in. Spec: [CHG-0039](specs/changes/0039-sections-do-not-move-when-they-appear.md).

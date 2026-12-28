@@ -14,12 +14,12 @@ Software Engineer at Eclectus Technologies, building full-stack .NET backend arc
 
 ## 1. Work Experience
 
-Headline numbers in the role bullets below (10,000+, 100+, 50%, 80%) are emphasised on the page.
+Headline numbers in the role bullets below (10,000+, 50%, 80%) are emphasised on the page.
 
 ### Software Engineer — Eclectus Technologies Inc.
 Taguig City, PH · May 2025 – Present
 - Work full-stack on a production agricultural IoT platform, covering backend services, Angular front-end dashboards, and device management.
-- Integrated the platform with ThingsBoard, connecting and monitoring 100+ IoT devices for real-time telemetry.
+- Integrated the platform with ThingsBoard.
 - Coordinate with cross-functional teams using Azure DevOps for sprint planning and release workflows.
 
 ### Junior Software Engineer — Eclectus Technologies Inc.
@@ -65,11 +65,11 @@ VestiCare is an Android app for an insurance company to track, manage, and incen
 ## 3. Projects
 
 ### Smart Farming App — IoT / Agri-Tech
-IoT application to monitor and manage smart farming parameters (soil moisture, temperature, automated irrigation), integrated with the ThingsBoard platform for data visualization.
+IoT application to monitor soil moisture and temperature, integrated with the ThingsBoard IoT platform for data visualization.
 - **Skills:** ThingsBoard, .NET Core, Angular, IoT, MQTT, SQL Server, Git
 - Configured ThingsBoard telemetry dashboards for soil moisture and ambient temperature trends.
 - Developed backend telemetry ingestion APIs in .NET Core with dynamic database logs.
-- Built interactive Angular widget dashboards visualizing crop sensor parameters in real time.
+- Built interactive Angular widget dashboards visualizing crop sensor data.
 - Assisted with hardware sensor integration, rule-engine configuration, and local server deployment.
 
 ### Capataz Web Application — Web Application
@@ -89,12 +89,12 @@ Mobile app for on-site construction workers to report attendance, log project pr
 - Maintained 60 FPS navigation using Capacitor and Ionic.
 
 ### FinTrack — Full-Stack / Fintech
-Full-stack budgeting app focused on planning spending ahead rather than just logging it after the fact. Built with Angular 22 (standalone components and Signals) and an Express/Prisma/PostgreSQL API, with JWT-based auth, bcrypt password hashing, rate limiting, and email verification. Live demo: <https://fintrack-marcodes.vercel.app/> · Source: <https://github.com/marCodes03/fintrack-web>
+Full-stack budgeting app focused on planning spending ahead rather than just logging it after the fact. Built with Angular 22 (standalone components and Signals) and an Express/Prisma/PostgreSQL API, with JWT-based auth, bcrypt password hashing, rate limiting on the sign-in, code and password endpoints, and email verification. Live demo: <https://fintrack-marcodes.vercel.app/> · Source: <https://github.com/marCodes03/fintrack-web>
 - **Skills:** Angular 22, Signals, Tailwind CSS 4, Node.js, Express 5, Prisma, PostgreSQL, JWT Auth
-- Built a plan-first budgeting app: a unified transaction ledger (income, expenses, transfers, savings) plus budget plans and percentage-based savings goals, summarized on a net-worth and goal-progress dashboard.
+- Built a plan-first budgeting app: a unified transaction ledger (income, expenses, transfers, savings) plus budget plans, percentage-based budget goals and a monthly savings target, summarized on a net-worth and goal-progress dashboard.
 - Developed the frontend with Angular 22 standalone components and Signals, and the API with Express 5, Prisma, and PostgreSQL.
 - Went back and fixed the auth model after shipping a working version with client-trusted user IDs, and documented the whole decision and hardening history rather than silently patching it.
-- Hardened the backend in stages: bcrypt password hashing, JWT sessions in httpOnly cookies, CSRF protection, per-IP rate limiting, an explicit CORS allowlist, and email verification.
+- Hardened the backend in stages: bcrypt password hashing, JWT sessions in httpOnly cookies, CSRF protection, per-IP rate limiting on the sign-in, code and password endpoints, an explicit CORS allowlist, and email verification.
 - Deployed the stack across Vercel (frontend), Render (API), and Supabase (Postgres).
 
 ### Eyeko App — Mobile / Computer Vision
@@ -123,6 +123,121 @@ Cashless, credit-based cafeteria system connecting students and store owners thr
 - Showcased the hardware-linked terminal at CICT Systems Fair 2023.
 
 ---
+
+## 3b. Case studies
+
+Each case study has its own page. The text below is the exact page text.
+
+### Case study: Capataz (`/projects/capataz`)
+
+- **Title:** Capataz: workforce management on web and mobile
+- **Summary:** A web and mobile system that 10,000+ employees use every day for timekeeping, scheduling, billing and reports.
+- **Role:** Junior Software Engineer, Eclectus Technologies Inc.
+- **Dates:** Jul 2023 – May 2025
+- **Technologies:** Angular, TypeScript, C#, ASP.NET Core, SQL Server, Ionic
+- **Link:** <https://capataz.ph/>
+
+#### The problem
+
+Timekeeping was done by hand or on paper. It was hard to confirm who was on site, and reports were slow to produce and spread across different places.
+
+#### What I worked on
+
+- Timekeeping and attendance, scheduling and shifts, and billing, cost and reports.
+- The department, facility, items and equipment, and user management modules.
+- In the mobile app, offline sync, which keeps drafts on the phone and sends them when the connection returns, and GPS checks when workers clock in.
+- Keeping features working the same way on web and mobile.
+
+#### The hardest parts
+
+- **Slow queries on large data.** I rewrote slow queries, loaded less data at a time, and prepared some results in advance.
+- **Complex schedule and time rules.** Scheduling and timekeeping had many rules that had to work together correctly.
+
+#### Keeping releases safe
+
+Not everyone updates a mobile app on the same day, so older versions had to keep working. We kept old API fields and endpoints working, used separate API versions, tested older app versions before each release, and released the server before the app.
+
+#### Results
+
+- Key reports, scheduling and timekeeping transactions took 50% less time, measured before and after the changes.
+- 80% unit test coverage across the modules I delivered.
+
+### Case study: FinTrack (`/projects/fintrack`)
+
+- **Title:** FinTrack
+- **Summary:** A web app that helps people plan their spending before it happens.
+- **Role:** Personal project, only contributor
+- **Status:** Live and still in development
+- **Link:** <https://fintrack-marcodes.vercel.app>
+
+![FinTrack dashboard with net worth, monthly totals, the active budget plan and spending against each target](../public/assets/image/fintrack/fintrack-01-dashboard.webp)
+
+*The dashboard shows net worth, the active plan and spending against each target. Design preview with sample data.*
+
+#### The problem
+
+Other budget apps only log past spending. They tell you where your money went after it is gone. I wanted to plan first, then check my spending against the plan.
+
+I built FinTrack for my own budget, and I use it regularly. It was also a way to learn full-stack work. I am the only contributor.
+
+#### What I built
+
+- **Budget plans.** You plan income, expenses, savings and transfers for a period. When you activate a plan, it can create the real transactions for you.
+- **Budget goals.** You split your income into groups, such as 50% for needs. The dashboard compares each target with what you spent.
+- **One ledger.** Income, expenses, transfers and savings share one history. Every change also updates the account balances.
+- **Dashboard.** You see net worth, monthly totals, savings progress and the active plan on one page.
+- **Accounts.** You can track cash, bank, credit, savings and e-wallet accounts.
+
+![Budget Plans page with four percentage groups and two saved plans](../public/assets/image/fintrack/fintrack-03-budget-goal-groups.webp)
+
+*Income is split into percentage groups, and plans are saved for reuse. Design preview with sample data.*
+
+![Dialog for activating a budget plan, with a start date and an option to create transactions](../public/assets/image/fintrack/fintrack-02-activate-budget-plan.webp)
+
+*A plan can become real transactions in one step. Design preview with sample data.*
+
+#### Key decisions
+
+**Moving trust to the server.** The first version was built for speed and trusted the user ID sent by the browser. That was not safe for financial data. I changed the API to take the user from a signed session, and later moved that session into an httpOnly cookie. The first step alone touched 33 files.
+
+**One table for all money movement.** I could have used a table for each type. One table gives a single history and simpler pages. The cost is that stored balances must always match that history.
+
+**Each plan period runs once.** Activating a plan twice used to double every transaction. FinTrack now records each run and refuses dates that overlap.
+
+#### The hardest problem
+
+Editing a transaction did not update the account balance. If you changed ₱100 to ₱1,000, the balance stayed the same. A code check also found an edit form that opened blank, so saving it could replace real details with default values.
+
+I fixed the forms first, so they load the saved details. Then I moved every balance change into one ledger service. It undoes the old amount, applies the new one, and locks the records while it works.
+
+Reviews found two more cases. A page left open from before the update could still send wrong details, and a background refresh could undo a newer balance. I fixed both before release.
+
+![Transactions table on desktop, listing expenses, a transfer and savings together](../public/assets/image/fintrack/fintrack-04-transactions-desktop.webp)
+
+![The same transactions shown as cards on a phone](../public/assets/image/fintrack/fintrack-05-transactions-phone.webp)
+
+*The same ledger as a table on desktop and as cards on a phone. Design preview with sample data.*
+
+#### Results
+
+- Live, and in regular use for my own budget
+- 13 pages and 47 API endpoints
+- 65 passing web tests
+- About 91 kB compressed on first load
+- 62 decisions logged, with the reasons behind them
+
+#### Technologies
+
+- **Frontend:** Angular 22, Tailwind CSS 4, TypeScript
+- **API:** Express 5, Prisma 6, PostgreSQL
+- **Security:** bcrypt, JWT cookies, email verification
+- **Testing:** Vitest, Supertest
+- **Hosting:** Vercel, Render, Supabase
+- **AI assistance:** Claude, for code, planning and reviews
+
+#### What is next
+
+A separate mobile app is in progress. It will use the same API as the web app. I also plan to load transactions one month at a time and show a plan's effect before it is activated.
 
 ## 4. Tech Stacks and Skills
 

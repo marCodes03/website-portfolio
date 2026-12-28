@@ -45,3 +45,4 @@ No images: an icon placeholder replaces the slider. Long text scrolls inside the
 - 2026-11-19: amended by [CHG-0018](../changes/0018-contact-form-dialog-in-closing-band.md): a third dialog, the contact form, uses the same focus trap, scroll lock, Escape and focus return; Escape and outside click are ignored while a send is in flight.
 - 2026-11-19: amended by [CHG-0019](../changes/0019-dialog-tap-targets.md) (modal close buttons at 44px).
 - 2026-11-21: amended by [CHG-0026](../changes/0026-fintrack-project-and-source-link.md) (FinTrack project; optional `githubUrl` and a "View Source" button in the project modal).
+- 2026-12-28: amended by [CHG-0034](../changes/0034-case-study-pages.md): "Read case study" link in the project pop-up.
