@@ -2,6 +2,12 @@
 
 This file records non-trivial decisions made while working on this project with Claude, so future sessions (human or AI) know *why* something was built a certain way, not just *what* was built. Newest entries at the top.
 
+## 2026-12-28 - Sections fade in without moving (CHG-0039)
+
+**What:** The 40px slide on scroll is gone; sections only fade in. Spec: [CHG-0039](specs/changes/0039-sections-do-not-move-when-they-appear.md).
+
+**Why:** The slide was a sudden jump, not an animation, because the transition listed the wrong property. A click made at that moment missed the button. Animating the slide properly would keep buttons moving for a second, so the owner approved removing it.
+
 ## 2026-12-27 - Award facts corrected (CHG-0032)
 
 **What:** The site now states one version of each award. Spec: [CHG-0032](specs/changes/0032-correct-conflicting-facts.md).

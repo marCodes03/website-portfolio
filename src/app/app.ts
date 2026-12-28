@@ -54,17 +54,17 @@ export class App {
         return;
       }
 
-      // Scroll reveal animation observer
+      // Scroll reveal: fade only. Moving the section too shifts buttons under the pointer and loses clicks (CHG-0039).
       const observer = new IntersectionObserver(
         (entries) => {
           entries.forEach((entry) => {
             if (entry.isIntersecting) {
-              entry.target.classList.add('opacity-100', 'translate-y-0');
-              entry.target.classList.remove('opacity-0', 'translate-y-10');
+              entry.target.classList.add('opacity-100');
+              entry.target.classList.remove('opacity-0');
             } else if (!entry.target.contains(document.activeElement)) {
               // Never re-hide a section that holds keyboard focus.
-              entry.target.classList.add('opacity-0', 'translate-y-10');
-              entry.target.classList.remove('opacity-100', 'translate-y-0');
+              entry.target.classList.add('opacity-0');
+              entry.target.classList.remove('opacity-100');
             }
           });
         },
@@ -76,18 +76,18 @@ export class App {
       // Select all section tags and observe them
       const sections = this.el.nativeElement.querySelectorAll('section');
       sections.forEach((section: HTMLElement) => {
-        section.classList.add('transition-[opacity,transform]', 'duration-1000', 'ease-out');
+        section.classList.add('transition-opacity', 'duration-1000', 'ease-out');
         // Never hide what the visitor is already looking at (no flash on load or on a deep link).
         const rect = section.getBoundingClientRect();
         if (rect.top >= window.innerHeight || rect.bottom <= 0) {
-          section.classList.add('opacity-0', 'translate-y-10');
+          section.classList.add('opacity-0');
         }
         observer.observe(section);
         // Keyboard focus inside a section reveals it at once, so focus is never on hidden content.
         section.addEventListener('focusin', () => {
           section.style.transitionDuration = '0ms';
-          section.classList.add('opacity-100', 'translate-y-0');
-          section.classList.remove('opacity-0', 'translate-y-10');
+          section.classList.add('opacity-100');
+          section.classList.remove('opacity-0');
         });
       });
 

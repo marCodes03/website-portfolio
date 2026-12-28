@@ -25,7 +25,7 @@ export interface Certificate {
   selector: 'app-certificates',
   imports: [NgOptimizedImage, CertificateModalComponent],
   template: `
-    <section class="py-section-padding-mobile md:py-section-padding-desktop transition-[opacity,transform] duration-1000 ease-out opacity-100 translate-y-0 section-frosted" id="certificates">
+    <section class="py-section-padding-mobile md:py-section-padding-desktop section-frosted" id="certificates">
       <div class="max-w-[1200px] mx-auto px-6 md:px-gutter">
         <!-- Section Header -->
         <div class="mb-16 space-y-4 text-left">

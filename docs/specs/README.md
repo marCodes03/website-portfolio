@@ -93,5 +93,6 @@ Behavioural specifications for the portfolio site. A spec says **what the site m
 | [0036](changes/0036-theme-before-first-paint.md) | Apply the saved theme before the page first displays | implemented |
 | [0037](changes/0037-contact-api-crash-on-vercel.md) | Fix the contact form API crash on Vercel | implemented |
 | [0038](changes/0038-contact-email-via-resend.md) | Send contact form messages through Resend instead of Gmail | implemented |
+| [0039](changes/0039-sections-do-not-move-when-they-appear.md) | Sections do not move under the pointer when they appear | implemented |
 
-The next number is **0040**: 0027, 0034 and 0039 are taken by specs that are not committed yet. New drafts need your approval before any code is written.
+The next number is **0040**: 0027 and 0034 are taken by specs that are not committed yet. New drafts need your approval before any code is written.
