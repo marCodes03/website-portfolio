@@ -255,6 +255,15 @@ export class JourneyComponent {
         'Won Champion in Web Design at the Technolympics 2019.'
       ]
     },
+    // 2020
+    {
+      year: '2020',
+      title: 'Philam-Lifehackers 3rd Place',
+      branch: 'achievements',
+      bullets: [
+        'Won 3rd place in the Technology Category at Philam-Lifehackers 2020 with VestiCare version 1.'
+      ]
+    },
     // 2021 - 2022
     {
       year: '2021 - 2022',
@@ -263,6 +272,15 @@ export class JourneyComponent {
       bullets: [
         'Elected President of the Information Technology Society (ITS) executive board.',
         'Represented the society externally and managed organization-wide events and seminars.'
+      ]
+    },
+    // 2022
+    {
+      year: '2022',
+      title: 'IT Skills Olympics 1st Runner-up',
+      branch: 'achievements',
+      bullets: [
+        'Won 1st Runner-up (2nd Place) in Android Development at the 11th IT Skills Olympics with VestiCare version 2.'
       ]
     },
     // 2022 - 2023
@@ -277,20 +295,11 @@ export class JourneyComponent {
     // 2023
     {
       year: '2023',
-      title: 'IT Olympics Runner-up & Systems Fair',
-      branch: 'achievements',
-      bullets: [
-        'Won Runner-up (2nd Place) in Android Development at the 11th IT Skills Olympics.',
-        'Participated in CICT Systems Fair with Student Cafeteria Management System.'
-      ]
-    },
-    {
-      year: '2023',
       title: 'Best Research & Eyeko Thesis Accolades',
       branch: 'achievements',
       bullets: [
-        'Won 3rd Place for Best System with Eyeko (Android computer vision thesis app) at TCU CICT Systems Fair.',
-        'Awarded Best Research Paper and International Presentation at the 1st IRCMSW 2023.'
+        'Won 3rd Place for Best System with Eyeko (Android computer vision thesis app) at TCU CICT Systems Fair, where the Student Cafeteria Management System was also shown.',
+        'Awarded Best Research Paper (for Eyeko) and International Presentation at the 1st IRCMSW 2023.'
       ]
     },
     {

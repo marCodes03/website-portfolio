@@ -195,14 +195,15 @@ export class PortfolioComponent {
     {
       title: 'VestiCare App',
       category: 'MOBILE / FINTECH / HEALTHCARE',
-      description: 'An Android application for an insurance company to track, manage, and incentivize mental health insurance plans. Presented in the 11th IT Skills Olympics.',
+      description: 'An Android application for an insurance company to track, manage, and incentivize mental health insurance plans. Version 1 competed in Philam-Lifehackers 2020 and version 2 in the 11th IT Skills Olympics.',
       imageUrl: 'assets/image/project-vesticate-stepup-logo.webp',
       skills: ['Java', 'Android SDK', 'Firebase', 'UI UX Design', 'RESTful API'],
       contributions: [
         'Designed mental wellness tracking UI layouts with an accessibility-first color scheme.',
         'Programmed health step integration metrics to award token points for insurance reductions.',
         'Built registration flows and automated policy payout claims modules.',
-        'Presented in the 11th IT Skills Olympics, winning Runner-up (2nd Place) in Android Development (Microfinance Category).'
+        'Version 2 (2022), as Main Developer: won 1st Runner-up (2nd Place) in Android Development (Microfinance Category) at the 11th IT Skills Olympics.',
+        'Version 1 (2020), as Assistant Programmer: won 3rd place in the Technology Category at Philam-Lifehackers 2020.'
       ]
     },
     {

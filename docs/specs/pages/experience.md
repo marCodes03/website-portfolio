@@ -38,3 +38,4 @@ Fewer than 4 jobs: the toggle is still rendered (unverified whether it should hi
 ## Change log
 - 2026-11-18: baseline written from code.
 - 2026-11-19: amended by [CHG-0021](../changes/0021-consistent-section-headings.md) (section heading eyebrow and weight).
+- 2026-12-27: amended by [CHG-0032](../changes/0032-correct-conflicting-facts.md): the VestiCare entry covers both versions; the 50% claim also covers scheduling and timekeeping.

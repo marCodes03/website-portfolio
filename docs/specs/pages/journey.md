@@ -44,3 +44,4 @@ If the IntersectionObserver never fires (for example a tall card taller than the
 - 2026-11-19: amended by [CHG-0013](../changes/0013-layout-rhythm.md) (hero fills first screen; Journey shows newest 7 milestones, older behind a toggle).
 - 2026-11-19: amended by [CHG-0014](../changes/0014-critique-round-chat-entry-and-page-flow.md): Award-track cards show title and a "See the certificate" link instead of bullets; other bullets are 14px.
 - 2026-11-19: amended by [CHG-0021](../changes/0021-consistent-section-headings.md) (section heading eyebrow and weight).
+- 2026-12-27: amended by [CHG-0032](../changes/0032-correct-conflicting-facts.md): the IT Skills Olympics moved to 2022 and Philam-Lifehackers 2020 was added, so there are 15 milestones.
