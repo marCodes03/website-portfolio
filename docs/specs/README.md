@@ -87,9 +87,10 @@ Behavioural specifications for the portfolio site. A spec says **what the site m
 | [0029](changes/0029-automated-tests-for-key-flows.md) | Automated tests for the contact, chat and rate-limit flows | implemented |
 | [0030](changes/0030-ci-checks-on-pull-requests.md) | Automatic checks on every pull request | implemented |
 | [0031](changes/0031-chat-memory-and-model.md) | Chatbot remembers the conversation and uses a current model | implemented |
+| [0033](changes/0033-core-skills-group.md) | Tech Stack leads with eight core skills | implemented |
 | [0035](changes/0035-image-weight-and-leftovers.md) | Smaller images and removal of unused files | implemented |
 | [0036](changes/0036-theme-before-first-paint.md) | Apply the saved theme before the page first displays | implemented |
 | [0037](changes/0037-contact-api-crash-on-vercel.md) | Fix the contact form API crash on Vercel | implemented |
 | [0038](changes/0038-contact-email-via-resend.md) | Send contact form messages through Resend instead of Gmail | implemented |
 
-The next number is **0039**: 0027 and 0032 to 0034 are taken by specs that are not committed yet. New drafts need your approval before any code is written.
+The next number is **0039**: 0027, 0032 and 0034 are taken by specs that are not committed yet. New drafts need your approval before any code is written.

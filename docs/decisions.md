@@ -2,6 +2,15 @@
 
 This file records non-trivial decisions made while working on this project with Claude, so future sessions (human or AI) know *why* something was built a certain way, not just *what* was built. Newest entries at the top.
 
+## 2026-12-27 - Eight core skills (CHG-0033)
+
+**What:** The Tech Stack opens with eight skills instead of 28. Spec: [CHG-0033](specs/changes/0033-core-skills-group.md).
+
+**Choices:**
+- The owner picked the eight by hand, because a percentage rule put 28 skills under "what I build with every day".
+- The content file states the core list in one sentence, so the chatbot names the same eight first. A test fails if the page and the file differ.
+- The proficiency levels did not change.
+
 ## 2026-12-27 - Smaller images, leftovers and the theme flash (CHG-0035, CHG-0036)
 
 **What:** On-page images are WebP, unused files are gone, and the theme is set before the first paint. Specs: [CHG-0035](specs/changes/0035-image-weight-and-leftovers.md), [CHG-0036](specs/changes/0036-theme-before-first-paint.md).
