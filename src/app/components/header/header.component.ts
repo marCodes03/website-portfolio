@@ -187,6 +187,9 @@ export class HeaderComponent {
         destroyRef.onDestroy(() => sizeObserver.disconnect());
       }
 
+      // Only the home page has these sections; elsewhere the current link stays the one set above.
+      if (!document.getElementById('home')) return;
+
       const observer = new IntersectionObserver(
         (entries) => {
           for (const entry of entries) {
